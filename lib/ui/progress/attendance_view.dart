@@ -165,8 +165,8 @@ class _AttendanceViewState extends State<AttendanceView> {
         ]),
       ),
       const SizedBox(height: Gaps.block),
-      Row(children: [
-        Expanded(child: _Stat(key: const Key('stat-fui'), value: '${stats.fui}', label: 'treinos no mês')),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: _Stat(key: const Key('stat-fui'), value: '${stats.fui}', label: 'treinos')),
         const SizedBox(width: 12),
         Expanded(child: _Stat(key: const Key('stat-faltei'), value: '${stats.faltei}', label: 'faltas')),
         const SizedBox(width: 12),

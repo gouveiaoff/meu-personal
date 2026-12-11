@@ -79,7 +79,7 @@ List<DayEvent> buildDay({required Profile profile, required bool isTrainingDay, 
   }
   for (var i = 0; i < others; i++) {
     final title = i == others - 1 ? 'Jantar' : (i == lunch ? 'Almoço' : (i < lunch ? 'Lanche da manhã' : 'Lanche da tarde'));
-    events.add(DayEvent(minute: mealTimes[i] % 1440, kind: EventKind.refeicao, title: title, subtitle: 'Cardápio na aba Dieta'));
+    events.add(DayEvent(minute: mealTimes[i] % 1440, kind: EventKind.refeicao, title: title, subtitle: 'Proteína + carboidrato + salada'));
   }
 
   events.add(DayEvent(minute: (sleep - 30 + 1440) % 1440, kind: EventKind.telas, title: 'Desligar telas', subtitle: 'Luz baixa, preparar para dormir'));

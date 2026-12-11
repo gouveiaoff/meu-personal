@@ -31,6 +31,22 @@ class MyDayScreen extends StatefulWidget {
 
 class _MyDayScreenState extends State<MyDayScreen> {
   String? _error;
+  late final ScrollController _chips;
+
+  @override
+  void initState() {
+    super.initState();
+    // Abre a lista de horários já mostrando o escolhido (cada chip tem ~90 px).
+    final gym = context.read<AppState>().profile!.gymMinute;
+    final index = ({...gymOptions, gym}.toList()..sort()).indexOf(gym);
+    _chips = ScrollController(initialScrollOffset: (index * 90.0 - 120).clamp(0, double.infinity));
+  }
+
+  @override
+  void dispose() {
+    _chips.dispose();
+    super.dispose();
+  }
 
   Future<void> _pickGym(int minute) async {
     final s = context.read<AppState>();
@@ -70,6 +86,7 @@ class _MyDayScreenState extends State<MyDayScreen> {
             height: Gaps.minTouch,
             child: ListView.separated(
               key: const Key('gym-options'),
+              controller: _chips,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: Gaps.side),
               itemCount: options.length,
