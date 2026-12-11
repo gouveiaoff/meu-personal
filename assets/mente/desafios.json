@@ -1,1 +1,302 @@
-[]
+[
+ {
+  "tema": "ansiedade",
+  "titulo": "Respiração quadrada",
+  "texto": "Faça 2 minutos da respiração 4-4-4-4 assim que acordar, antes de pegar o celular."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Nomeie o que sente",
+  "texto": "Quando a ansiedade vier, escreva em uma frase o que está sentindo. Só nomear já diminui o peso."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "5-4-3-2-1",
+  "texto": "Repare em 5 coisas que você vê, 4 que toca, 3 que ouve, 2 cheiros e 1 gosto. Traz você de volta para o agora."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Caminhada sem fone",
+  "texto": "Faça 10 minutos de caminhada sem fone e sem celular na mão. Só você e a rua."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Pausa no café",
+  "texto": "Hoje, troque o segundo café por água ou chá. Cafeína demais acelera a ansiedade."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Hora de preocupar",
+  "texto": "Reserve 10 minutos à tarde para pensar nas preocupações. Fora desse horário, anote e deixe para lá."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Banho morno",
+  "texto": "À noite, um banho morno e calmo, sem pressa e sem tela. Ajuda o corpo a desligar."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Ombros soltos",
+  "texto": "Três vezes hoje, repare nos ombros: se estiverem tensos, solte e respire fundo."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Telas fora da cama",
+  "texto": "Hoje o celular dorme fora do alcance da cama. Use despertador ou deixe longe."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Pior cenário, cenário real",
+  "texto": "Escreva o pior que você imagina e depois o que é mais provável de acontecer. Compare."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Treino como calmante",
+  "texto": "Se a ansiedade apertar hoje, faça o treino ou 15 minutos de exercício. Repare como fica depois."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Uma coisa de cada vez",
+  "texto": "Escolha uma tarefa e faça só ela até terminar, sem abrir outra coisa no meio."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Gentileza com você",
+  "texto": "Quando pensar algo duro sobre você hoje, troque pelo que diria a um amigo."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Música lenta",
+  "texto": "Ouça 3 músicas calmas com os olhos fechados e respirando devagar."
+ },
+ {
+  "tema": "ansiedade",
+  "titulo": "Registro do humor",
+  "texto": "Marque seu humor de manhã e de noite. Veja como o treino mexe com ele."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Uma coisa só sua",
+  "texto": "Faça uma coisa só sua hoje, sem esperar mensagem ou aprovação de ninguém. Depois anote como se sentiu."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Responder depois",
+  "texto": "Hoje, espere 30 minutos antes de responder uma mensagem que te deixe ansioso. Use esse tempo para respirar."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Decisão sozinho",
+  "texto": "Tome uma decisão pequena hoje sem pedir opinião: o que comer, que filme ver, que roupa usar."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Programa solo",
+  "texto": "Marque um programa só com você esta semana: cinema, café, parque. Vá e aproveite a própria companhia."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Celular no bolso",
+  "texto": "No treino de hoje, celular só para o cronômetro. Nada de checar mensagens entre as séries."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Lista do que você gosta",
+  "texto": "Escreva 5 coisas que você gosta de fazer e que não dependem de ninguém."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Planos próprios",
+  "texto": "Escreva um objetivo seu para este mês que não envolva outra pessoa."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Sem checar o online",
+  "texto": "Hoje, não olhe se a pessoa está online ou viu sua mensagem. Volte a atenção para o seu dia."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Elogio próprio",
+  "texto": "Antes de dormir, escreva uma coisa que você fez bem hoje."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Amigos e família",
+  "texto": "Mande mensagem para um amigo ou parente com quem não fala há tempo. Sua rede é maior que uma pessoa."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Seu próprio ritmo",
+  "texto": "Faça algo no seu ritmo hoje, sem se apressar para encaixar na agenda de alguém."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Dizer não",
+  "texto": "Diga um 'não' tranquilo hoje para algo que você não quer fazer. Sem culpa e sem explicação longa."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Hobby novo",
+  "texto": "Comece algo novo que é só seu: um livro, um curso grátis, uma receita."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Separar sentimento de fato",
+  "texto": "Quando pensar 'ele não liga para mim', escreva os fatos de verdade. Veja se a conclusão se sustenta."
+ },
+ {
+  "tema": "autonomia",
+  "titulo": "Domingo seu",
+  "texto": "Reserve uma parte do fim de semana para você: treino, descanso, algo que te faça bem."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Fila sem celular",
+  "texto": "Na próxima fila ou espera, fique sem o celular. Só observe e respire."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Comer devagar",
+  "texto": "Faça uma refeição hoje sem tela, mastigando devagar. Leve pelo menos 15 minutos."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Descanso completo",
+  "texto": "No treino de hoje, respeite todo o tempo de descanso entre as séries, sem cortar."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Execução lenta",
+  "texto": "Faça a descida de cada repetição em 3 segundos hoje. Paciência no movimento também é treino."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Foto de progresso",
+  "texto": "Tire uma foto de progresso hoje e não compare com nada. Só guarde. Daqui a 3 meses você olha."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Sem pressa no trânsito",
+  "texto": "No caminho de hoje, deixe alguém passar na sua frente com tranquilidade."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Ouvir até o fim",
+  "texto": "Na próxima conversa, ouça a pessoa até o fim antes de responder."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Esperar a resposta",
+  "texto": "Mandou mensagem? Guarde o celular e faça outra coisa por uma hora."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Pequena meta",
+  "texto": "Escolha uma meta para daqui a 4 semanas e escreva o primeiro passo dela. Só o primeiro."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Uma página por dia",
+  "texto": "Leia uma página de um livro hoje. Só uma. Amanhã, outra."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Contar até dez",
+  "texto": "Quando algo te irritar hoje, conte até 10 respirando antes de reagir."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Cozinhar com calma",
+  "texto": "Prepare uma refeição sua hoje sem pressa, prestando atenção em cada passo."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Planta ou cuidado",
+  "texto": "Cuide de algo que cresce devagar: uma planta, um hábito, uma rotina."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Paciência com a balança",
+  "texto": "Pese só na segunda. No resto da semana, foque no treino e na comida."
+ },
+ {
+  "tema": "paciencia",
+  "titulo": "Respirar antes de responder",
+  "texto": "Antes de responder uma mensagem difícil, faça 3 respirações lentas."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Roupa separada",
+  "texto": "Deixe a roupa do treino separada hoje à noite. Amanhã é só vestir e ir."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Dormir no horário",
+  "texto": "Vá para a cama no horário que o app marcou. O treino de amanhã começa hoje."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Água no dia",
+  "texto": "Beba pelo menos 2,5 litros de água hoje. Deixe uma garrafa sempre por perto."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Proteína em todas",
+  "texto": "Coloque uma fonte de proteína em todas as refeições de hoje."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Marcar presença",
+  "texto": "Marque no app se foi ou faltou hoje. Ser honesto com você é disciplina."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Anotar as cargas",
+  "texto": "Anote todas as cargas e repetições do treino de hoje. É assim que o app sabe quando subir."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Marmita pronta",
+  "texto": "Prepare a comida de amanhã hoje. Facilita seguir o plano."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Creatina todo dia",
+  "texto": "Tome a creatina hoje, mesmo sem treino. Ela funciona com constância."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Acordar sem soneca",
+  "texto": "Levante no primeiro toque do despertador. Sem soneca."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Abdômen extra",
+  "texto": "Faça 3 séries de prancha de 30 segundos em casa hoje."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Sem desculpa pequena",
+  "texto": "Se pensar em faltar hoje, vá pelo menos para fazer metade do treino."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Planejar a semana",
+  "texto": "Olhe os treinos da semana no app e veja em quais dias você vai."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Doce com hora",
+  "texto": "Se for comer doce hoje, que seja depois de uma refeição, e uma porção só."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Alongar 5 minutos",
+  "texto": "Depois do treino, alongue por 5 minutos com calma."
+ },
+ {
+  "tema": "disciplina",
+  "titulo": "Revisar o mês",
+  "texto": "Abra a aba Progresso e veja quantos dias você foi este mês. Comemore cada um."
+ }
+]
