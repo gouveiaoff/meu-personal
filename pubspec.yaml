@@ -83,10 +83,90 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/exercises/catalog.json
+    - assets/mente/
+    - assets/exercises/img/elevacao_pelvica_barra/
+    - assets/exercises/img/ponte_glutea_barra/
+    - assets/exercises/img/agachamento_bulgaro/
+    - assets/exercises/img/stiff_barra/
+    - assets/exercises/img/abducao_maquina/
+    - assets/exercises/img/coice_polia/
+    - assets/exercises/img/pull_through_polia/
+    - assets/exercises/img/levantamento_terra_sumo/
+    - assets/exercises/img/subida_banco_halteres/
+    - assets/exercises/img/agachamento_livre/
+    - assets/exercises/img/leg_press_45/
+    - assets/exercises/img/hack_maquina/
+    - assets/exercises/img/agachamento_frontal/
+    - assets/exercises/img/cadeira_extensora/
+    - assets/exercises/img/mesa_flexora/
+    - assets/exercises/img/cadeira_flexora/
+    - assets/exercises/img/afundo_halteres/
+    - assets/exercises/img/stiff_halteres/
+    - assets/exercises/img/agachamento_smith/
+    - assets/exercises/img/cadeira_adutora/
+    - assets/exercises/img/supino_reto_barra/
+    - assets/exercises/img/supino_inclinado_barra/
+    - assets/exercises/img/supino_inclinado_halteres/
+    - assets/exercises/img/supino_reto_halteres/
+    - assets/exercises/img/supino_maquina/
+    - assets/exercises/img/supino_declinado/
+    - assets/exercises/img/crucifixo_halteres/
+    - assets/exercises/img/crossover_polia/
+    - assets/exercises/img/voador_maquina/
+    - assets/exercises/img/crucifixo_inclinado_polia/
+    - assets/exercises/img/flexao_bracos/
+    - assets/exercises/img/puxada_frente/
+    - assets/exercises/img/puxada_triangulo/
+    - assets/exercises/img/remada_curvada/
+    - assets/exercises/img/remada_baixa/
+    - assets/exercises/img/remada_unilateral/
+    - assets/exercises/img/remada_cavalinho/
+    - assets/exercises/img/barra_fixa/
+    - assets/exercises/img/levantamento_terra/
+    - assets/exercises/img/remada_maquina/
+    - assets/exercises/img/pulldown_braco_reto/
+    - assets/exercises/img/encolhimento_barra/
+    - assets/exercises/img/desenvolvimento_halteres/
+    - assets/exercises/img/desenvolvimento_barra/
+    - assets/exercises/img/desenvolvimento_maquina/
+    - assets/exercises/img/desenvolvimento_arnold/
+    - assets/exercises/img/elevacao_lateral/
+    - assets/exercises/img/elevacao_lateral_polia/
+    - assets/exercises/img/elevacao_frontal/
+    - assets/exercises/img/crucifixo_inverso_maquina/
+    - assets/exercises/img/face_pull/
+    - assets/exercises/img/remada_alta/
+    - assets/exercises/img/rosca_direta/
+    - assets/exercises/img/rosca_alternada/
+    - assets/exercises/img/rosca_martelo/
+    - assets/exercises/img/rosca_scott/
+    - assets/exercises/img/rosca_polia/
+    - assets/exercises/img/rosca_concentrada/
+    - assets/exercises/img/triceps_polia/
+    - assets/exercises/img/triceps_corda/
+    - assets/exercises/img/triceps_testa/
+    - assets/exercises/img/triceps_frances/
+    - assets/exercises/img/mergulho_paralelas/
+    - assets/exercises/img/supino_fechado/
+    - assets/exercises/img/triceps_coice/
+    - assets/exercises/img/panturrilha_em_pe/
+    - assets/exercises/img/panturrilha_sentado/
+    - assets/exercises/img/panturrilha_leg_press/
+    - assets/exercises/img/panturrilha_smith/
+    - assets/exercises/img/panturrilha_halter/
+    - assets/exercises/img/panturrilha_barra/
+    - assets/exercises/img/abdominal_polia/
+    - assets/exercises/img/elevacao_pernas_barra/
+    - assets/exercises/img/prancha/
+    - assets/exercises/img/abdominal_maquina/
+    - assets/exercises/img/abdominal_supra/
+    - assets/exercises/img/abdominal_infra/
+    - assets/exercises/img/rollout_barra/
+    - assets/exercises/img/pallof/
+    - assets/exercises/img/lenhador_polia/
+    - assets/exercises/img/abdominal_declinado/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

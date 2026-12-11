@@ -1,0 +1,2448 @@
+[
+ {
+  "id": "elevacao_pelvica_barra",
+  "sourceId": "Barbell_Hip_Thrust",
+  "name": "Elevação pélvica com barra",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Encoste a parte de cima das costas num banco. Barra sobre o quadril, com uma almofada. Pés no chão, na largura do quadril.",
+  "steps": [
+   "Empurre o chão com os calcanhares e suba o quadril até o tronco ficar reto, alinhado com as coxas.",
+   "No alto, aperte bem os glúteos por 1 segundo.",
+   "Desça devagar até o quadril quase encostar no chão e repita."
+  ],
+  "mistakes": [
+   "Arquear a lombar no alto em vez de subir com o glúteo.",
+   "Pés longe demais, o que joga o esforço para o posterior da coxa.",
+   "Descer rápido e quicar no chão."
+  ],
+  "images": [
+   "assets/exercises/img/elevacao_pelvica_barra/0.jpg",
+   "assets/exercises/img/elevacao_pelvica_barra/1.jpg"
+  ],
+  "equivalents": [
+   "stiff_barra",
+   "levantamento_terra_sumo",
+   "ponte_glutea_barra"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "ponte_glutea_barra",
+  "sourceId": "Barbell_Glute_Bridge",
+  "name": "Ponte de glúteo com barra",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas"
+  ],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Deite de costas no chão, joelhos dobrados, barra sobre o quadril com proteção.",
+  "steps": [
+   "Empurre com os calcanhares e suba o quadril.",
+   "Segure 1 segundo apertando os glúteos.",
+   "Desça controlando."
+  ],
+  "mistakes": [
+   "Empurrar com a ponta dos pés.",
+   "Tirar os ombros do chão."
+  ],
+  "images": [
+   "assets/exercises/img/ponte_glutea_barra/0.jpg",
+   "assets/exercises/img/ponte_glutea_barra/1.jpg"
+  ],
+  "equivalents": [
+   "agachamento_bulgaro",
+   "pull_through_polia",
+   "subida_banco_halteres"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "agachamento_bulgaro",
+  "sourceId": "Split_Squat_with_Dumbbells",
+  "name": "Agachamento búlgaro",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Um halter em cada mão. Peito do pé de trás apoiado num banco, pé da frente um passo grande à frente.",
+  "steps": [
+   "Desça reto, dobrando o joelho da frente, até a coxa ficar quase paralela ao chão.",
+   "Incline levemente o tronco à frente para trabalhar mais o glúteo.",
+   "Suba empurrando com o calcanhar da frente. Faça todas as repetições e troque de perna."
+  ],
+  "mistakes": [
+   "Pé da frente perto demais do banco, o que faz o joelho passar muito da ponta do pé.",
+   "Joelho da frente caindo para dentro.",
+   "Empurrar com a perna de trás."
+  ],
+  "images": [
+   "assets/exercises/img/agachamento_bulgaro/0.jpg",
+   "assets/exercises/img/agachamento_bulgaro/1.jpg"
+  ],
+  "equivalents": [
+   "ponte_glutea_barra",
+   "pull_through_polia",
+   "subida_banco_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "stiff_barra",
+  "sourceId": "Stiff-Legged_Barbell_Deadlift",
+  "name": "Stiff com barra",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas",
+   "costas"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Em pé, barra na frente das coxas, pés na largura do quadril, joelhos levemente dobrados e fixos.",
+  "steps": [
+   "Empurre o quadril para trás e desça a barra rente às pernas, com as costas retas.",
+   "Desça até sentir alongar o posterior da coxa (mais ou menos no meio da canela).",
+   "Volte empurrando o quadril à frente e apertando os glúteos."
+  ],
+  "mistakes": [
+   "Arredondar as costas.",
+   "Dobrar muito os joelhos e virar um agachamento.",
+   "Afastar a barra do corpo."
+  ],
+  "images": [
+   "assets/exercises/img/stiff_barra/0.jpg",
+   "assets/exercises/img/stiff_barra/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_pelvica_barra",
+   "levantamento_terra_sumo",
+   "ponte_glutea_barra"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "abducao_maquina",
+  "sourceId": "Thigh_Abductor",
+  "name": "Abdução na máquina",
+  "primary": "gluteos",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente com as costas apoiadas e as pernas por dentro das almofadas. Ajuste a abertura inicial.",
+  "steps": [
+   "Abra as pernas empurrando as almofadas para fora.",
+   "Segure 1 segundo aberto.",
+   "Volte devagar, sem deixar o peso bater."
+  ],
+  "mistakes": [
+   "Usar impulso com o tronco.",
+   "Deixar o peso bater na volta."
+  ],
+  "images": [
+   "assets/exercises/img/abducao_maquina/0.jpg",
+   "assets/exercises/img/abducao_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "coice_polia",
+   "elevacao_pelvica_barra",
+   "ponte_glutea_barra"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "coice_polia",
+  "sourceId": "One-Legged_Cable_Kickback",
+  "name": "Coice na polia",
+  "primary": "gluteos",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Tornozeleira presa na polia baixa. Fique de frente para a máquina, segurando no apoio.",
+  "steps": [
+   "Leve a perna para trás e para cima, com o joelho quase esticado.",
+   "Aperte o glúteo no fim do movimento.",
+   "Volte controlando. Troque de perna."
+  ],
+  "mistakes": [
+   "Arquear a lombar para subir mais a perna.",
+   "Balançar o corpo."
+  ],
+  "images": [
+   "assets/exercises/img/coice_polia/0.jpg",
+   "assets/exercises/img/coice_polia/1.jpg"
+  ],
+  "equivalents": [
+   "abducao_maquina",
+   "elevacao_pelvica_barra",
+   "ponte_glutea_barra"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "pull_through_polia",
+  "sourceId": "Pull_Through",
+  "name": "Pull-through na polia",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas"
+  ],
+  "equipment": "polia",
+  "kind": "acessorio",
+  "setup": "Corda na polia baixa. De costas para a máquina, segure a corda entre as pernas e dê dois passos à frente.",
+  "steps": [
+   "Empurre o quadril para trás, deixando a corda passar entre as pernas.",
+   "Volte estendendo o quadril e apertando os glúteos.",
+   "Mantenha as costas retas o tempo todo."
+  ],
+  "mistakes": [
+   "Puxar com os braços.",
+   "Agachar em vez de levar o quadril para trás."
+  ],
+  "images": [
+   "assets/exercises/img/pull_through_polia/0.jpg",
+   "assets/exercises/img/pull_through_polia/1.jpg"
+  ],
+  "equivalents": [
+   "ponte_glutea_barra",
+   "agachamento_bulgaro",
+   "subida_banco_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "levantamento_terra_sumo",
+  "sourceId": "Sumo_Deadlift",
+  "name": "Levantamento terra sumô",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas",
+   "costas"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Pés bem afastados, pontas viradas para fora. Segure a barra por dentro das pernas, braços esticados.",
+  "steps": [
+   "Peito alto e costas retas, empurre o chão com os pés e suba a barra rente ao corpo.",
+   "No alto, estenda o quadril apertando os glúteos.",
+   "Desça controlando pelo mesmo caminho."
+  ],
+  "mistakes": [
+   "Arredondar as costas na saída.",
+   "Joelhos caindo para dentro.",
+   "Puxar a barra com os braços."
+  ],
+  "images": [
+   "assets/exercises/img/levantamento_terra_sumo/0.jpg",
+   "assets/exercises/img/levantamento_terra_sumo/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_pelvica_barra",
+   "stiff_barra",
+   "ponte_glutea_barra"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "subida_banco_halteres",
+  "sourceId": "Dumbbell_Step_Ups",
+  "name": "Subida no banco com halteres",
+  "primary": "gluteos",
+  "secondary": [
+   "coxas"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Halteres nas mãos, de frente para um banco firme na altura do joelho.",
+  "steps": [
+   "Coloque um pé inteiro em cima do banco.",
+   "Suba empurrando com o calcanhar desse pé, sem dar impulso com o de baixo.",
+   "Desça devagar. Faça todas as repetições e troque de perna."
+  ],
+  "mistakes": [
+   "Impulsionar com a perna de baixo.",
+   "Banco alto demais."
+  ],
+  "images": [
+   "assets/exercises/img/subida_banco_halteres/0.jpg",
+   "assets/exercises/img/subida_banco_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "ponte_glutea_barra",
+   "agachamento_bulgaro",
+   "pull_through_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "agachamento_livre",
+  "sourceId": "Barbell_Squat",
+  "name": "Agachamento livre",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Barra no suporte na altura do peito. Apoie a barra no trapézio, pés na largura dos ombros, pontas levemente para fora.",
+  "steps": [
+   "Tire a barra do suporte e dê dois passos para trás.",
+   "Desça como se fosse sentar, com o peito alto, até as coxas ficarem paralelas ao chão ou abaixo.",
+   "Suba empurrando o chão com o pé inteiro, soltando o ar."
+  ],
+  "mistakes": [
+   "Joelhos caindo para dentro.",
+   "Tirar os calcanhares do chão.",
+   "Arredondar as costas no fundo."
+  ],
+  "images": [
+   "assets/exercises/img/agachamento_livre/0.jpg",
+   "assets/exercises/img/agachamento_livre/1.jpg"
+  ],
+  "equivalents": [
+   "agachamento_frontal",
+   "leg_press_45",
+   "hack_maquina"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "leg_press_45",
+  "sourceId": "Leg_Press",
+  "name": "Leg press 45°",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Costas e quadril encostados no banco. Pés na plataforma na largura dos ombros, no meio. Pesos iguais dos dois lados.",
+  "steps": [
+   "Empurre a plataforma e solte as travas laterais.",
+   "Desça devagar (2–3 s) até os joelhos formarem cerca de 90°.",
+   "Empurre com o calcanhar e o meio do pé, soltando o ar.",
+   "Pare antes de travar o joelho. Ao final, trave a máquina de novo."
+  ],
+  "mistakes": [
+   "Tirar o quadril do banco na descida (força a lombar).",
+   "Travar o joelho esticado no topo.",
+   "Joelhos fechando para dentro.",
+   "Muito peso e descer só um pouquinho."
+  ],
+  "images": [
+   "assets/exercises/img/leg_press_45/0.jpg",
+   "assets/exercises/img/leg_press_45/1.jpg"
+  ],
+  "equivalents": [
+   "hack_maquina",
+   "afundo_halteres",
+   "stiff_halteres"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "hack_maquina",
+  "sourceId": "Hack_Squat",
+  "name": "Agachamento hack na máquina",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Costas encostadas no apoio, ombros sob as almofadas, pés na plataforma na largura dos ombros.",
+  "steps": [
+   "Solte a trava e desça dobrando os joelhos até cerca de 90°.",
+   "Mantenha as costas coladas no apoio.",
+   "Suba empurrando com o pé inteiro, sem travar os joelhos."
+  ],
+  "mistakes": [
+   "Tirar os calcanhares da plataforma.",
+   "Descer pouco."
+  ],
+  "images": [
+   "assets/exercises/img/hack_maquina/0.jpg",
+   "assets/exercises/img/hack_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "leg_press_45",
+   "afundo_halteres",
+   "stiff_halteres"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "agachamento_frontal",
+  "sourceId": "Front_Barbell_Squat",
+  "name": "Agachamento frontal",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos",
+   "abdomen"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Barra apoiada na frente dos ombros, cotovelos altos apontando para a frente.",
+  "steps": [
+   "Desça com o tronco bem reto até as coxas ficarem paralelas.",
+   "Mantenha os cotovelos altos para a barra não rolar.",
+   "Suba empurrando o chão."
+  ],
+  "mistakes": [
+   "Cotovelos caindo.",
+   "Inclinar o tronco para a frente."
+  ],
+  "images": [
+   "assets/exercises/img/agachamento_frontal/0.jpg",
+   "assets/exercises/img/agachamento_frontal/1.jpg"
+  ],
+  "equivalents": [
+   "agachamento_livre",
+   "leg_press_45",
+   "hack_maquina"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "cadeira_extensora",
+  "sourceId": "Leg_Extensions",
+  "name": "Cadeira extensora",
+  "primary": "coxas",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina. Almofada logo acima do tornozelo.",
+  "steps": [
+   "Estique as pernas até quase travar.",
+   "Segure 1 segundo contraindo a coxa.",
+   "Desça devagar sem deixar o peso bater."
+  ],
+  "mistakes": [
+   "Dar tranco para subir.",
+   "Tirar o quadril do banco."
+  ],
+  "images": [
+   "assets/exercises/img/cadeira_extensora/0.jpg",
+   "assets/exercises/img/cadeira_extensora/1.jpg"
+  ],
+  "equivalents": [
+   "mesa_flexora",
+   "cadeira_flexora",
+   "cadeira_adutora"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "mesa_flexora",
+  "sourceId": "Lying_Leg_Curls",
+  "name": "Mesa flexora",
+  "primary": "coxas",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Deite de barriga para baixo, joelhos logo depois do banco, almofada acima dos calcanhares.",
+  "steps": [
+   "Dobre os joelhos trazendo os calcanhares em direção ao glúteo.",
+   "Segure 1 segundo.",
+   "Volte devagar até quase esticar."
+  ],
+  "mistakes": [
+   "Levantar o quadril do banco.",
+   "Voltar rápido."
+  ],
+  "images": [
+   "assets/exercises/img/mesa_flexora/0.jpg",
+   "assets/exercises/img/mesa_flexora/1.jpg"
+  ],
+  "equivalents": [
+   "cadeira_extensora",
+   "cadeira_flexora",
+   "cadeira_adutora"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "cadeira_flexora",
+  "sourceId": "Seated_Leg_Curl",
+  "name": "Cadeira flexora",
+  "primary": "coxas",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente com o joelho alinhado ao eixo, almofada de cima prendendo as coxas e a de baixo atrás dos tornozelos.",
+  "steps": [
+   "Empurre a almofada para baixo dobrando os joelhos.",
+   "Segure 1 segundo.",
+   "Volte controlando."
+  ],
+  "mistakes": [
+   "Tirar as costas do encosto.",
+   "Fazer só meia amplitude."
+  ],
+  "images": [
+   "assets/exercises/img/cadeira_flexora/0.jpg",
+   "assets/exercises/img/cadeira_flexora/1.jpg"
+  ],
+  "equivalents": [
+   "cadeira_extensora",
+   "mesa_flexora",
+   "cadeira_adutora"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "afundo_halteres",
+  "sourceId": "Dumbbell_Lunges",
+  "name": "Afundo com halteres",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Em pé, um halter em cada mão, braços ao lado do corpo.",
+  "steps": [
+   "Dê um passo grande à frente.",
+   "Desça até o joelho de trás quase tocar o chão.",
+   "Volte empurrando com a perna da frente. Alterne as pernas."
+  ],
+  "mistakes": [
+   "Passo curto demais.",
+   "Joelho da frente caindo para dentro."
+  ],
+  "images": [
+   "assets/exercises/img/afundo_halteres/0.jpg",
+   "assets/exercises/img/afundo_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "leg_press_45",
+   "hack_maquina",
+   "stiff_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "stiff_halteres",
+  "sourceId": "Stiff-Legged_Dumbbell_Deadlift",
+  "name": "Stiff com halteres",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Em pé, halteres na frente das coxas, joelhos levemente dobrados.",
+  "steps": [
+   "Leve o quadril para trás e desça os halteres rente às pernas.",
+   "Pare quando sentir alongar o posterior da coxa.",
+   "Volte apertando os glúteos."
+  ],
+  "mistakes": [
+   "Arredondar as costas.",
+   "Halteres longe das pernas."
+  ],
+  "images": [
+   "assets/exercises/img/stiff_halteres/0.jpg",
+   "assets/exercises/img/stiff_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "leg_press_45",
+   "hack_maquina",
+   "afundo_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "agachamento_smith",
+  "sourceId": "Smith_Machine_Squat",
+  "name": "Agachamento no Smith",
+  "primary": "coxas",
+  "secondary": [
+   "gluteos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Barra do Smith no trapézio, pés um pouco à frente do corpo, na largura dos ombros.",
+  "steps": [
+   "Solte a trava girando a barra.",
+   "Desça até as coxas ficarem paralelas.",
+   "Suba empurrando o chão e trave a barra no fim."
+  ],
+  "mistakes": [
+   "Pés embaixo da barra (sobrecarrega o joelho).",
+   "Descer pouco."
+  ],
+  "images": [
+   "assets/exercises/img/agachamento_smith/0.jpg",
+   "assets/exercises/img/agachamento_smith/1.jpg"
+  ],
+  "equivalents": [
+   "leg_press_45",
+   "hack_maquina",
+   "afundo_halteres"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "cadeira_adutora",
+  "sourceId": "Thigh_Adductor",
+  "name": "Cadeira adutora",
+  "primary": "coxas",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente com as costas apoiadas e as pernas por fora das almofadas, abertas.",
+  "steps": [
+   "Feche as pernas apertando as almofadas.",
+   "Segure 1 segundo.",
+   "Abra devagar."
+  ],
+  "mistakes": [
+   "Abrir demais com peso alto.",
+   "Usar impulso."
+  ],
+  "images": [
+   "assets/exercises/img/cadeira_adutora/0.jpg",
+   "assets/exercises/img/cadeira_adutora/1.jpg"
+  ],
+  "equivalents": [
+   "cadeira_extensora",
+   "mesa_flexora",
+   "cadeira_flexora"
+  ],
+  "loadStepKg": 5.0
+ },
+ {
+  "id": "supino_reto_barra",
+  "sourceId": "Barbell_Bench_Press_-_Medium_Grip",
+  "name": "Supino reto com barra",
+  "primary": "peitoral",
+  "secondary": [
+   "bracos",
+   "ombros"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Deite no banco com os olhos embaixo da barra. Pegada um pouco mais aberta que os ombros, escápulas juntas, pés firmes no chão.",
+  "steps": [
+   "Tire a barra do suporte com os braços esticados.",
+   "Desça devagar até tocar a parte de baixo do peito.",
+   "Empurre de volta até esticar os braços, soltando o ar."
+  ],
+  "mistakes": [
+   "Quicar a barra no peito.",
+   "Tirar o quadril do banco.",
+   "Cotovelos totalmente abertos, a 90° do corpo."
+  ],
+  "images": [
+   "assets/exercises/img/supino_reto_barra/0.jpg",
+   "assets/exercises/img/supino_reto_barra/1.jpg"
+  ],
+  "equivalents": [
+   "supino_inclinado_barra",
+   "supino_inclinado_halteres",
+   "supino_reto_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "supino_inclinado_barra",
+  "sourceId": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+  "name": "Supino inclinado com barra",
+  "primary": "peitoral",
+  "secondary": [
+   "ombros",
+   "bracos"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Banco inclinado a 30–45°. Pegada um pouco mais aberta que os ombros.",
+  "steps": [
+   "Tire a barra do suporte.",
+   "Desça até a parte de cima do peito.",
+   "Empurre de volta até esticar os braços."
+  ],
+  "mistakes": [
+   "Banco inclinado demais (vira exercício de ombro).",
+   "Tirar o quadril do banco."
+  ],
+  "images": [
+   "assets/exercises/img/supino_inclinado_barra/0.jpg",
+   "assets/exercises/img/supino_inclinado_barra/1.jpg"
+  ],
+  "equivalents": [
+   "supino_reto_barra",
+   "supino_inclinado_halteres",
+   "supino_reto_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "supino_inclinado_halteres",
+  "sourceId": "Incline_Dumbbell_Press",
+  "name": "Supino inclinado com halteres",
+  "primary": "peitoral",
+  "secondary": [
+   "ombros",
+   "bracos"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Banco a 30–45°. Sente com os halteres nas coxas e leve-os até os ombros ao deitar.",
+  "steps": [
+   "Empurre os halteres para cima até quase se encostarem.",
+   "Desça devagar até a linha do peito, cotovelos a uns 45° do corpo.",
+   "Suba de novo soltando o ar."
+  ],
+  "mistakes": [
+   "Descer pouco.",
+   "Bater os halteres no alto."
+  ],
+  "images": [
+   "assets/exercises/img/supino_inclinado_halteres/0.jpg",
+   "assets/exercises/img/supino_inclinado_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "supino_reto_halteres",
+   "supino_maquina",
+   "supino_declinado"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "supino_reto_halteres",
+  "sourceId": "Dumbbell_Bench_Press",
+  "name": "Supino reto com halteres",
+  "primary": "peitoral",
+  "secondary": [
+   "bracos",
+   "ombros"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Deite no banco reto com um halter em cada mão, na linha do peito.",
+  "steps": [
+   "Empurre para cima até esticar os braços.",
+   "Desça devagar até sentir alongar o peito.",
+   "Suba de novo."
+  ],
+  "mistakes": [
+   "Cotovelos abertos demais.",
+   "Descer rápido."
+  ],
+  "images": [
+   "assets/exercises/img/supino_reto_halteres/0.jpg",
+   "assets/exercises/img/supino_reto_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "supino_inclinado_halteres",
+   "supino_maquina",
+   "supino_declinado"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "supino_maquina",
+  "sourceId": "Machine_Bench_Press",
+  "name": "Supino na máquina",
+  "primary": "peitoral",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Ajuste o banco para as pegadas ficarem na linha do meio do peito.",
+  "steps": [
+   "Empurre as pegadas à frente até esticar os braços.",
+   "Volte devagar até sentir alongar o peito.",
+   "Mantenha as costas no encosto."
+  ],
+  "mistakes": [
+   "Tirar as costas do encosto.",
+   "Voltar rápido."
+  ],
+  "images": [
+   "assets/exercises/img/supino_maquina/0.jpg",
+   "assets/exercises/img/supino_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "supino_inclinado_halteres",
+   "supino_reto_halteres",
+   "supino_declinado"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "supino_declinado",
+  "sourceId": "Decline_Barbell_Bench_Press",
+  "name": "Supino declinado",
+  "primary": "peitoral",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Banco declinado com os pés presos. Pegada um pouco mais aberta que os ombros.",
+  "steps": [
+   "Tire a barra do suporte.",
+   "Desça até a parte de baixo do peito.",
+   "Empurre de volta."
+  ],
+  "mistakes": [
+   "Tirar a barra sozinho com carga alta (peça ajuda).",
+   "Quicar a barra."
+  ],
+  "images": [
+   "assets/exercises/img/supino_declinado/0.jpg",
+   "assets/exercises/img/supino_declinado/1.jpg"
+  ],
+  "equivalents": [
+   "supino_inclinado_halteres",
+   "supino_reto_halteres",
+   "supino_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "crucifixo_halteres",
+  "sourceId": "Dumbbell_Flyes",
+  "name": "Crucifixo com halteres",
+  "primary": "peitoral",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Deite no banco reto com os halteres acima do peito, palmas viradas uma para a outra, cotovelos levemente dobrados.",
+  "steps": [
+   "Abra os braços em arco até sentir alongar o peito.",
+   "Feche pelo mesmo arco, como se abraçasse uma árvore.",
+   "Mantenha o mesmo ângulo dos cotovelos."
+  ],
+  "mistakes": [
+   "Esticar totalmente os braços.",
+   "Descer demais e forçar o ombro."
+  ],
+  "images": [
+   "assets/exercises/img/crucifixo_halteres/0.jpg",
+   "assets/exercises/img/crucifixo_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "crossover_polia",
+   "voador_maquina",
+   "crucifixo_inclinado_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "crossover_polia",
+  "sourceId": "Cable_Crossover",
+  "name": "Crucifixo na polia (cross-over)",
+  "primary": "peitoral",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Polias no alto. Segure uma em cada mão e dê um passo à frente, tronco levemente inclinado.",
+  "steps": [
+   "Traga as mãos para a frente e para baixo até se encontrarem.",
+   "Aperte o peito por 1 segundo.",
+   "Volte abrindo devagar."
+  ],
+  "mistakes": [
+   "Dobrar e esticar os cotovelos (vira tríceps).",
+   "Balançar o corpo."
+  ],
+  "images": [
+   "assets/exercises/img/crossover_polia/0.jpg",
+   "assets/exercises/img/crossover_polia/1.jpg"
+  ],
+  "equivalents": [
+   "crucifixo_halteres",
+   "voador_maquina",
+   "crucifixo_inclinado_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "voador_maquina",
+  "sourceId": "Butterfly",
+  "name": "Voador (peck deck)",
+  "primary": "peitoral",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Ajuste o banco para as pegadas ficarem na altura do peito. Costas apoiadas.",
+  "steps": [
+   "Feche os braços à frente do peito.",
+   "Segure 1 segundo.",
+   "Abra devagar até sentir alongar."
+  ],
+  "mistakes": [
+   "Abrir demais com peso alto.",
+   "Tirar as costas do encosto."
+  ],
+  "images": [
+   "assets/exercises/img/voador_maquina/0.jpg",
+   "assets/exercises/img/voador_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "crucifixo_halteres",
+   "crossover_polia",
+   "crucifixo_inclinado_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "crucifixo_inclinado_polia",
+  "sourceId": "Incline_Cable_Flye",
+  "name": "Crucifixo inclinado na polia",
+  "primary": "peitoral",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Banco inclinado entre duas polias baixas. Uma pegada em cada mão.",
+  "steps": [
+   "Com os cotovelos levemente dobrados, junte as mãos acima do peito.",
+   "Segure 1 segundo.",
+   "Abra devagar."
+  ],
+  "mistakes": [
+   "Esticar os braços totalmente.",
+   "Pegar peso demais."
+  ],
+  "images": [
+   "assets/exercises/img/crucifixo_inclinado_polia/0.jpg",
+   "assets/exercises/img/crucifixo_inclinado_polia/1.jpg"
+  ],
+  "equivalents": [
+   "crucifixo_halteres",
+   "crossover_polia",
+   "voador_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "flexao_bracos",
+  "sourceId": "Pushups",
+  "name": "Flexão de braços",
+  "primary": "peitoral",
+  "secondary": [
+   "bracos",
+   "ombros"
+  ],
+  "equipment": "pesoCorporal",
+  "kind": "acessorio",
+  "setup": "Mãos no chão um pouco mais abertas que os ombros, corpo reto da cabeça aos pés.",
+  "steps": [
+   "Desça até o peito quase tocar o chão.",
+   "Empurre de volta.",
+   "Mantenha o abdômen firme."
+  ],
+  "mistakes": [
+   "Quadril caído.",
+   "Fazer só meia descida."
+  ],
+  "images": [
+   "assets/exercises/img/flexao_bracos/0.jpg",
+   "assets/exercises/img/flexao_bracos/1.jpg"
+  ],
+  "equivalents": [
+   "supino_inclinado_halteres",
+   "supino_reto_halteres",
+   "supino_maquina"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "puxada_frente",
+  "sourceId": "Wide-Grip_Lat_Pulldown",
+  "name": "Puxada frente",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "polia",
+  "kind": "acessorio",
+  "setup": "Sente com as coxas presas pela almofada. Pegada aberta na barra.",
+  "steps": [
+   "Puxe a barra até a parte de cima do peito, levando os cotovelos para baixo.",
+   "Junte as escápulas no fim.",
+   "Volte devagar até esticar os braços."
+  ],
+  "mistakes": [
+   "Jogar o tronco para trás para puxar.",
+   "Puxar atrás da nuca."
+  ],
+  "images": [
+   "assets/exercises/img/puxada_frente/0.jpg",
+   "assets/exercises/img/puxada_frente/1.jpg"
+  ],
+  "equivalents": [
+   "puxada_triangulo",
+   "remada_baixa",
+   "remada_unilateral"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "puxada_triangulo",
+  "sourceId": "V-Bar_Pulldown",
+  "name": "Puxada com triângulo",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "polia",
+  "kind": "acessorio",
+  "setup": "Triângulo preso na polia alta. Sente com as coxas presas.",
+  "steps": [
+   "Puxe o triângulo até o peito, cotovelos rente ao corpo.",
+   "Aperte as costas.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Usar impulso do tronco.",
+   "Não esticar os braços na volta."
+  ],
+  "images": [
+   "assets/exercises/img/puxada_triangulo/0.jpg",
+   "assets/exercises/img/puxada_triangulo/1.jpg"
+  ],
+  "equivalents": [
+   "puxada_frente",
+   "remada_baixa",
+   "remada_unilateral"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_curvada",
+  "sourceId": "Bent_Over_Barbell_Row",
+  "name": "Remada curvada com barra",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Em pé, barra nas mãos, joelhos levemente dobrados, tronco inclinado à frente com as costas retas.",
+  "steps": [
+   "Puxe a barra até a barriga, levando os cotovelos para trás.",
+   "Junte as escápulas.",
+   "Desça a barra devagar."
+  ],
+  "mistakes": [
+   "Arredondar as costas.",
+   "Levantar o tronco a cada repetição."
+  ],
+  "images": [
+   "assets/exercises/img/remada_curvada/0.jpg",
+   "assets/exercises/img/remada_curvada/1.jpg"
+  ],
+  "equivalents": [
+   "remada_cavalinho",
+   "barra_fixa",
+   "levantamento_terra"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_baixa",
+  "sourceId": "Seated_Cable_Rows",
+  "name": "Remada baixa",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "polia",
+  "kind": "acessorio",
+  "setup": "Sente com os pés apoiados e joelhos levemente dobrados. Triângulo na polia baixa.",
+  "steps": [
+   "Puxe até a barriga com o tronco reto.",
+   "Junte as escápulas.",
+   "Volte esticando os braços, sem curvar as costas."
+  ],
+  "mistakes": [
+   "Balançar o tronco para frente e para trás.",
+   "Encolher os ombros."
+  ],
+  "images": [
+   "assets/exercises/img/remada_baixa/0.jpg",
+   "assets/exercises/img/remada_baixa/1.jpg"
+  ],
+  "equivalents": [
+   "puxada_frente",
+   "puxada_triangulo",
+   "remada_unilateral"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_unilateral",
+  "sourceId": "One-Arm_Dumbbell_Row",
+  "name": "Remada unilateral com halter",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Mão e joelho do mesmo lado apoiados no banco, outro pé no chão, costas retas.",
+  "steps": [
+   "Puxe o halter até a cintura, cotovelo rente ao corpo.",
+   "Segure 1 segundo.",
+   "Desça até esticar o braço. Troque de lado."
+  ],
+  "mistakes": [
+   "Girar o tronco para subir o peso.",
+   "Puxar até o peito em vez da cintura."
+  ],
+  "images": [
+   "assets/exercises/img/remada_unilateral/0.jpg",
+   "assets/exercises/img/remada_unilateral/1.jpg"
+  ],
+  "equivalents": [
+   "puxada_frente",
+   "puxada_triangulo",
+   "remada_baixa"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_cavalinho",
+  "sourceId": "T-Bar_Row_with_Handle",
+  "name": "Remada cavalinho",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Pés de cada lado da barra, tronco inclinado com as costas retas, pegada no puxador.",
+  "steps": [
+   "Puxe a barra até o peito/barriga.",
+   "Junte as escápulas.",
+   "Desça controlando."
+  ],
+  "mistakes": [
+   "Arredondar as costas.",
+   "Usar o impulso das pernas."
+  ],
+  "images": [
+   "assets/exercises/img/remada_cavalinho/0.jpg",
+   "assets/exercises/img/remada_cavalinho/1.jpg"
+  ],
+  "equivalents": [
+   "remada_curvada",
+   "barra_fixa",
+   "levantamento_terra"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "barra_fixa",
+  "sourceId": "Pullups",
+  "name": "Barra fixa",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "pesoCorporal",
+  "kind": "basico",
+  "setup": "Segure a barra com pegada um pouco mais aberta que os ombros, palmas para a frente.",
+  "steps": [
+   "Puxe até o queixo passar a barra.",
+   "Desça devagar até esticar os braços.",
+   "Se não conseguir, use a máquina gravitron."
+  ],
+  "mistakes": [
+   "Balançar as pernas.",
+   "Fazer só meia descida."
+  ],
+  "images": [
+   "assets/exercises/img/barra_fixa/0.jpg",
+   "assets/exercises/img/barra_fixa/1.jpg"
+  ],
+  "equivalents": [
+   "remada_curvada",
+   "remada_cavalinho",
+   "levantamento_terra"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "levantamento_terra",
+  "sourceId": "Barbell_Deadlift",
+  "name": "Levantamento terra",
+  "primary": "costas",
+  "secondary": [
+   "gluteos",
+   "coxas"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Pés na largura do quadril, barra sobre o meio do pé. Segure a barra por fora das pernas.",
+  "steps": [
+   "Peito alto e costas retas, empurre o chão e suba a barra rente às pernas.",
+   "No alto, fique ereto sem jogar o tronco para trás.",
+   "Desça levando o quadril para trás."
+  ],
+  "mistakes": [
+   "Arredondar as costas.",
+   "Barra longe do corpo.",
+   "Hiperestender a lombar no alto."
+  ],
+  "images": [
+   "assets/exercises/img/levantamento_terra/0.jpg",
+   "assets/exercises/img/levantamento_terra/1.jpg"
+  ],
+  "equivalents": [
+   "remada_curvada",
+   "remada_cavalinho",
+   "barra_fixa"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_maquina",
+  "sourceId": "Leverage_Iso_Row",
+  "name": "Remada na máquina",
+  "primary": "costas",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Peito apoiado na almofada, pegadas ao alcance com os braços esticados.",
+  "steps": [
+   "Puxe as pegadas levando os cotovelos para trás.",
+   "Junte as escápulas.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Tirar o peito do apoio.",
+   "Encolher os ombros."
+  ],
+  "images": [
+   "assets/exercises/img/remada_maquina/0.jpg",
+   "assets/exercises/img/remada_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "puxada_frente",
+   "puxada_triangulo",
+   "remada_baixa"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "pulldown_braco_reto",
+  "sourceId": "Straight-Arm_Pulldown",
+  "name": "Pulldown com braço reto",
+  "primary": "costas",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Barra na polia alta. Em pé, tronco levemente inclinado, braços quase esticados.",
+  "steps": [
+   "Leve a barra até as coxas em arco, sem dobrar os cotovelos.",
+   "Aperte as costas.",
+   "Volte devagar até a altura dos olhos."
+  ],
+  "mistakes": [
+   "Dobrar os cotovelos.",
+   "Usar o tronco para puxar."
+  ],
+  "images": [
+   "assets/exercises/img/pulldown_braco_reto/0.jpg",
+   "assets/exercises/img/pulldown_braco_reto/1.jpg"
+  ],
+  "equivalents": [
+   "encolhimento_barra",
+   "puxada_frente",
+   "puxada_triangulo"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "encolhimento_barra",
+  "sourceId": "Barbell_Shrug",
+  "name": "Encolhimento com barra",
+  "primary": "costas",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "isolador",
+  "setup": "Em pé, barra na frente das coxas, braços esticados.",
+  "steps": [
+   "Suba os ombros em direção às orelhas.",
+   "Segure 1 segundo.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Girar os ombros.",
+   "Dobrar os cotovelos."
+  ],
+  "images": [
+   "assets/exercises/img/encolhimento_barra/0.jpg",
+   "assets/exercises/img/encolhimento_barra/1.jpg"
+  ],
+  "equivalents": [
+   "pulldown_braco_reto",
+   "puxada_frente",
+   "puxada_triangulo"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "desenvolvimento_halteres",
+  "sourceId": "Dumbbell_Shoulder_Press",
+  "name": "Desenvolvimento com halteres",
+  "primary": "ombros",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "halteres",
+  "kind": "basico",
+  "setup": "Sente num banco com encosto reto. Halteres na altura das orelhas, palmas para a frente.",
+  "steps": [
+   "Empurre os halteres para cima até quase esticar os braços.",
+   "Desça devagar até a altura das orelhas.",
+   "Mantenha as costas no encosto."
+  ],
+  "mistakes": [
+   "Arquear a lombar.",
+   "Descer pouco."
+  ],
+  "images": [
+   "assets/exercises/img/desenvolvimento_halteres/0.jpg",
+   "assets/exercises/img/desenvolvimento_halteres/1.jpg"
+  ],
+  "equivalents": [
+   "desenvolvimento_barra",
+   "desenvolvimento_maquina",
+   "desenvolvimento_arnold"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "desenvolvimento_barra",
+  "sourceId": "Standing_Military_Press",
+  "name": "Desenvolvimento em pé com barra",
+  "primary": "ombros",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "barra",
+  "kind": "basico",
+  "setup": "Em pé, barra na frente dos ombros, pegada um pouco mais aberta que os ombros, abdômen firme.",
+  "steps": [
+   "Empurre a barra para cima, passando o rosto.",
+   "Termine com a barra acima da cabeça.",
+   "Desça devagar até os ombros."
+  ],
+  "mistakes": [
+   "Inclinar o tronco para trás.",
+   "Usar impulso das pernas."
+  ],
+  "images": [
+   "assets/exercises/img/desenvolvimento_barra/0.jpg",
+   "assets/exercises/img/desenvolvimento_barra/1.jpg"
+  ],
+  "equivalents": [
+   "desenvolvimento_halteres",
+   "desenvolvimento_maquina",
+   "desenvolvimento_arnold"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "desenvolvimento_maquina",
+  "sourceId": "Machine_Shoulder_Military_Press",
+  "name": "Desenvolvimento na máquina",
+  "primary": "ombros",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "maquina",
+  "kind": "acessorio",
+  "setup": "Ajuste o banco para as pegadas ficarem na altura dos ombros.",
+  "steps": [
+   "Empurre para cima.",
+   "Desça devagar.",
+   "Costas sempre no encosto."
+  ],
+  "mistakes": [
+   "Tirar as costas do encosto.",
+   "Travar os cotovelos com força."
+  ],
+  "images": [
+   "assets/exercises/img/desenvolvimento_maquina/0.jpg",
+   "assets/exercises/img/desenvolvimento_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "desenvolvimento_arnold",
+   "remada_alta",
+   "desenvolvimento_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "desenvolvimento_arnold",
+  "sourceId": "Arnold_Dumbbell_Press",
+  "name": "Desenvolvimento Arnold",
+  "primary": "ombros",
+  "secondary": [
+   "bracos"
+  ],
+  "equipment": "halteres",
+  "kind": "acessorio",
+  "setup": "Sentado, halteres na frente do rosto com as palmas viradas para você.",
+  "steps": [
+   "Suba girando as mãos até as palmas ficarem para a frente.",
+   "Estique os braços no alto.",
+   "Desça fazendo o giro ao contrário."
+  ],
+  "mistakes": [
+   "Girar rápido demais.",
+   "Arquear a lombar."
+  ],
+  "images": [
+   "assets/exercises/img/desenvolvimento_arnold/0.jpg",
+   "assets/exercises/img/desenvolvimento_arnold/1.jpg"
+  ],
+  "equivalents": [
+   "desenvolvimento_maquina",
+   "remada_alta",
+   "desenvolvimento_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "elevacao_lateral",
+  "sourceId": "Side_Lateral_Raise",
+  "name": "Elevação lateral",
+  "primary": "ombros",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Em pé, halteres ao lado do corpo, cotovelos levemente dobrados.",
+  "steps": [
+   "Suba os braços para os lados até a altura dos ombros.",
+   "Segure 1 segundo.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Subir acima dos ombros encolhendo o trapézio.",
+   "Balançar o corpo para subir."
+  ],
+  "images": [
+   "assets/exercises/img/elevacao_lateral/0.jpg",
+   "assets/exercises/img/elevacao_lateral/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_lateral_polia",
+   "elevacao_frontal",
+   "crucifixo_inverso_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "elevacao_lateral_polia",
+  "sourceId": "Cable_Seated_Lateral_Raise",
+  "name": "Elevação lateral na polia",
+  "primary": "ombros",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Polia baixa ao seu lado. Segure com a mão do lado oposto.",
+  "steps": [
+   "Suba o braço para o lado até a altura do ombro.",
+   "Desça devagar.",
+   "Troque de lado."
+  ],
+  "mistakes": [
+   "Usar o tronco.",
+   "Subir acima do ombro."
+  ],
+  "images": [
+   "assets/exercises/img/elevacao_lateral_polia/0.jpg",
+   "assets/exercises/img/elevacao_lateral_polia/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_lateral",
+   "elevacao_frontal",
+   "crucifixo_inverso_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "elevacao_frontal",
+  "sourceId": "Front_Dumbbell_Raise",
+  "name": "Elevação frontal",
+  "primary": "ombros",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Em pé, halteres na frente das coxas.",
+  "steps": [
+   "Suba um braço à frente até a altura dos ombros.",
+   "Desça devagar.",
+   "Alterne os braços."
+  ],
+  "mistakes": [
+   "Jogar o corpo para trás.",
+   "Subir acima da cabeça."
+  ],
+  "images": [
+   "assets/exercises/img/elevacao_frontal/0.jpg",
+   "assets/exercises/img/elevacao_frontal/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_lateral",
+   "elevacao_lateral_polia",
+   "crucifixo_inverso_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "crucifixo_inverso_maquina",
+  "sourceId": "Reverse_Machine_Flyes",
+  "name": "Crucifixo inverso na máquina",
+  "primary": "ombros",
+  "secondary": [
+   "costas"
+  ],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente de frente para o encosto do voador, pegadas na altura dos ombros.",
+  "steps": [
+   "Abra os braços para trás.",
+   "Junte as escápulas no fim.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Usar impulso.",
+   "Encolher os ombros."
+  ],
+  "images": [
+   "assets/exercises/img/crucifixo_inverso_maquina/0.jpg",
+   "assets/exercises/img/crucifixo_inverso_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_lateral",
+   "elevacao_lateral_polia",
+   "elevacao_frontal"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "face_pull",
+  "sourceId": "Face_Pull",
+  "name": "Face pull",
+  "primary": "ombros",
+  "secondary": [
+   "costas"
+  ],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Corda na polia na altura do rosto.",
+  "steps": [
+   "Puxe a corda em direção ao rosto, abrindo as mãos.",
+   "Cotovelos altos.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Puxar para o peito.",
+   "Jogar o corpo para trás."
+  ],
+  "images": [
+   "assets/exercises/img/face_pull/0.jpg",
+   "assets/exercises/img/face_pull/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_lateral",
+   "elevacao_lateral_polia",
+   "elevacao_frontal"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "remada_alta",
+  "sourceId": "Upright_Barbell_Row",
+  "name": "Remada alta",
+  "primary": "ombros",
+  "secondary": [
+   "costas"
+  ],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Em pé, barra na frente das coxas, pegada na largura dos ombros.",
+  "steps": [
+   "Puxe a barra até a altura do peito, cotovelos subindo primeiro.",
+   "Desça devagar.",
+   "Pare se sentir dor no ombro."
+  ],
+  "mistakes": [
+   "Pegada fechada demais.",
+   "Subir acima do peito."
+  ],
+  "images": [
+   "assets/exercises/img/remada_alta/0.jpg",
+   "assets/exercises/img/remada_alta/1.jpg"
+  ],
+  "equivalents": [
+   "desenvolvimento_maquina",
+   "desenvolvimento_arnold",
+   "desenvolvimento_halteres"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_direta",
+  "sourceId": "Barbell_Curl",
+  "name": "Rosca direta com barra",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Em pé, barra com pegada por baixo na largura dos ombros, cotovelos colados ao corpo.",
+  "steps": [
+   "Suba a barra dobrando os cotovelos.",
+   "Aperte o bíceps no alto.",
+   "Desça devagar até esticar os braços."
+  ],
+  "mistakes": [
+   "Balançar o corpo.",
+   "Afastar os cotovelos do corpo."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_direta/0.jpg",
+   "assets/exercises/img/rosca_direta/1.jpg"
+  ],
+  "equivalents": [
+   "triceps_testa",
+   "mergulho_paralelas",
+   "supino_fechado"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_alternada",
+  "sourceId": "Dumbbell_Alternate_Bicep_Curl",
+  "name": "Rosca alternada",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Em pé, halteres ao lado do corpo.",
+  "steps": [
+   "Suba um halter girando a palma para cima.",
+   "Desça devagar.",
+   "Alterne os braços."
+  ],
+  "mistakes": [
+   "Balançar o tronco.",
+   "Descer rápido."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_alternada/0.jpg",
+   "assets/exercises/img/rosca_alternada/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_martelo",
+   "rosca_scott",
+   "rosca_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_martelo",
+  "sourceId": "Hammer_Curls",
+  "name": "Rosca martelo",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Em pé, halteres ao lado do corpo, palmas viradas para o corpo.",
+  "steps": [
+   "Suba os halteres mantendo as palmas viradas para dentro.",
+   "Segure 1 segundo.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Usar impulso.",
+   "Mexer os cotovelos."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_martelo/0.jpg",
+   "assets/exercises/img/rosca_martelo/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_scott",
+   "rosca_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_scott",
+  "sourceId": "Preacher_Curl",
+  "name": "Rosca Scott",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "isolador",
+  "setup": "Braços apoiados no banco Scott, barra com pegada por baixo.",
+  "steps": [
+   "Suba a barra dobrando os cotovelos.",
+   "Desça devagar até quase esticar.",
+   "Não tire os braços do apoio."
+  ],
+  "mistakes": [
+   "Esticar com tranco no fim.",
+   "Levantar os cotovelos."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_scott/0.jpg",
+   "assets/exercises/img/rosca_scott/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_polia"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_polia",
+  "sourceId": "Standing_Biceps_Cable_Curl",
+  "name": "Rosca na polia",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Barra na polia baixa, em pé de frente para a máquina.",
+  "steps": [
+   "Suba a barra dobrando os cotovelos.",
+   "Aperte no alto.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Inclinar o corpo para trás.",
+   "Cotovelos indo para a frente."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_polia/0.jpg",
+   "assets/exercises/img/rosca_polia/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "rosca_concentrada",
+  "sourceId": "Concentration_Curls",
+  "name": "Rosca concentrada",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Sentado, cotovelo apoiado na parte interna da coxa.",
+  "steps": [
+   "Suba o halter até o ombro.",
+   "Aperte 1 segundo.",
+   "Desça devagar. Troque de braço."
+  ],
+  "mistakes": [
+   "Mexer o tronco.",
+   "Descer rápido."
+  ],
+  "images": [
+   "assets/exercises/img/rosca_concentrada/0.jpg",
+   "assets/exercises/img/rosca_concentrada/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "triceps_polia",
+  "sourceId": "Triceps_Pushdown",
+  "name": "Tríceps na polia (barra)",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Barra na polia alta, cotovelos colados ao corpo.",
+  "steps": [
+   "Empurre a barra para baixo até esticar os braços.",
+   "Segure 1 segundo.",
+   "Volte até os cotovelos formarem 90°."
+  ],
+  "mistakes": [
+   "Abrir os cotovelos.",
+   "Usar o peso do corpo."
+  ],
+  "images": [
+   "assets/exercises/img/triceps_polia/0.jpg",
+   "assets/exercises/img/triceps_polia/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "triceps_corda",
+  "sourceId": "Triceps_Pushdown_-_Rope_Attachment",
+  "name": "Tríceps na corda",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Corda na polia alta, cotovelos colados ao corpo.",
+  "steps": [
+   "Empurre a corda para baixo abrindo as mãos no fim.",
+   "Segure 1 segundo.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Cotovelos saindo do lugar.",
+   "Inclinar demais o tronco."
+  ],
+  "images": [
+   "assets/exercises/img/triceps_corda/0.jpg",
+   "assets/exercises/img/triceps_corda/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "triceps_testa",
+  "sourceId": "EZ-Bar_Skullcrusher",
+  "name": "Tríceps testa",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Deite no banco com a barra W acima do peito, braços esticados.",
+  "steps": [
+   "Dobre só os cotovelos, levando a barra até perto da testa.",
+   "Estique de volta.",
+   "Cotovelos apontando para cima o tempo todo."
+  ],
+  "mistakes": [
+   "Abrir os cotovelos.",
+   "Descer rápido demais."
+  ],
+  "images": [
+   "assets/exercises/img/triceps_testa/0.jpg",
+   "assets/exercises/img/triceps_testa/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_direta",
+   "mergulho_paralelas",
+   "supino_fechado"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "triceps_frances",
+  "sourceId": "Standing_Dumbbell_Triceps_Extension",
+  "name": "Tríceps francês",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Sentado ou em pé, um halter seguro com as duas mãos acima da cabeça.",
+  "steps": [
+   "Desça o halter atrás da cabeça dobrando os cotovelos.",
+   "Estique de volta.",
+   "Cotovelos apontando para cima."
+  ],
+  "mistakes": [
+   "Abrir os cotovelos.",
+   "Arquear a lombar."
+  ],
+  "images": [
+   "assets/exercises/img/triceps_frances/0.jpg",
+   "assets/exercises/img/triceps_frances/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "mergulho_paralelas",
+  "sourceId": "Dips_-_Triceps_Version",
+  "name": "Mergulho nas paralelas",
+  "primary": "bracos",
+  "secondary": [
+   "peitoral"
+  ],
+  "equipment": "pesoCorporal",
+  "kind": "acessorio",
+  "setup": "Segure as paralelas com os braços esticados, corpo reto.",
+  "steps": [
+   "Desça dobrando os cotovelos até cerca de 90°.",
+   "Empurre de volta.",
+   "Mantenha o corpo reto para focar o tríceps."
+  ],
+  "mistakes": [
+   "Descer demais e forçar o ombro.",
+   "Balançar as pernas."
+  ],
+  "images": [
+   "assets/exercises/img/mergulho_paralelas/0.jpg",
+   "assets/exercises/img/mergulho_paralelas/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_direta",
+   "triceps_testa",
+   "supino_fechado"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "supino_fechado",
+  "sourceId": "Close-Grip_Barbell_Bench_Press",
+  "name": "Supino fechado",
+  "primary": "bracos",
+  "secondary": [
+   "peitoral"
+  ],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Deite no banco, pegada na largura dos ombros.",
+  "steps": [
+   "Desça a barra até a parte de baixo do peito, cotovelos rente ao corpo.",
+   "Empurre de volta.",
+   "Estique os braços no alto."
+  ],
+  "mistakes": [
+   "Pegada fechada demais (força o punho).",
+   "Abrir os cotovelos."
+  ],
+  "images": [
+   "assets/exercises/img/supino_fechado/0.jpg",
+   "assets/exercises/img/supino_fechado/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_direta",
+   "triceps_testa",
+   "mergulho_paralelas"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "triceps_coice",
+  "sourceId": "Tricep_Dumbbell_Kickback",
+  "name": "Tríceps coice",
+  "primary": "bracos",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Tronco inclinado, braço colado ao corpo com o cotovelo dobrado.",
+  "steps": [
+   "Estique o braço para trás.",
+   "Segure 1 segundo.",
+   "Volte devagar. Troque de braço."
+  ],
+  "mistakes": [
+   "Mexer o cotovelo.",
+   "Balançar o halter."
+  ],
+  "images": [
+   "assets/exercises/img/triceps_coice/0.jpg",
+   "assets/exercises/img/triceps_coice/1.jpg"
+  ],
+  "equivalents": [
+   "rosca_alternada",
+   "rosca_martelo",
+   "rosca_scott"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_em_pe",
+  "sourceId": "Standing_Calf_Raises",
+  "name": "Panturrilha em pé",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Ombros sob as almofadas, ponta dos pés no degrau, calcanhares para fora.",
+  "steps": [
+   "Desça os calcanhares até alongar bem.",
+   "Suba na ponta dos pés o máximo possível.",
+   "Segure 1 segundo no alto."
+  ],
+  "mistakes": [
+   "Dobrar os joelhos.",
+   "Fazer rápido e curtinho."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_em_pe/0.jpg",
+   "assets/exercises/img/panturrilha_em_pe/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_sentado",
+   "panturrilha_leg_press",
+   "panturrilha_smith"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_sentado",
+  "sourceId": "Seated_Calf_Raise",
+  "name": "Panturrilha sentado",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente com a almofada sobre as coxas, perto dos joelhos, e a ponta dos pés no degrau.",
+  "steps": [
+   "Desça os calcanhares.",
+   "Suba o máximo.",
+   "Segure 1 segundo."
+  ],
+  "mistakes": [
+   "Amplitude curta.",
+   "Quicar embaixo."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_sentado/0.jpg",
+   "assets/exercises/img/panturrilha_sentado/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_em_pe",
+   "panturrilha_leg_press",
+   "panturrilha_smith"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_leg_press",
+  "sourceId": "Calf_Press_On_The_Leg_Press_Machine",
+  "name": "Panturrilha no leg press",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "No leg press, só a ponta dos pés na borda de baixo da plataforma, pernas quase esticadas.",
+  "steps": [
+   "Empurre a plataforma com a ponta dos pés.",
+   "Volte alongando a panturrilha.",
+   "Mantenha as travas por perto."
+  ],
+  "mistakes": [
+   "Dobrar os joelhos.",
+   "Pés escorregando."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_leg_press/0.jpg",
+   "assets/exercises/img/panturrilha_leg_press/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_em_pe",
+   "panturrilha_sentado",
+   "panturrilha_smith"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_smith",
+  "sourceId": "Smith_Machine_Calf_Raise",
+  "name": "Panturrilha no Smith",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Barra do Smith no trapézio, ponta dos pés num step.",
+  "steps": [
+   "Desça os calcanhares.",
+   "Suba na ponta dos pés.",
+   "Segure 1 segundo."
+  ],
+  "mistakes": [
+   "Dobrar os joelhos.",
+   "Ir rápido."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_smith/0.jpg",
+   "assets/exercises/img/panturrilha_smith/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_em_pe",
+   "panturrilha_sentado",
+   "panturrilha_leg_press"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_halter",
+  "sourceId": "Standing_Dumbbell_Calf_Raise",
+  "name": "Panturrilha com halteres",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "halteres",
+  "kind": "isolador",
+  "setup": "Em pé num degrau, halteres nas mãos, ponta dos pés apoiada.",
+  "steps": [
+   "Desça os calcanhares.",
+   "Suba o máximo.",
+   "Segure 1 segundo."
+  ],
+  "mistakes": [
+   "Amplitude curta.",
+   "Perder o equilíbrio por falta de apoio (segure em algo)."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_halter/0.jpg",
+   "assets/exercises/img/panturrilha_halter/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_em_pe",
+   "panturrilha_sentado",
+   "panturrilha_leg_press"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "panturrilha_barra",
+  "sourceId": "Standing_Barbell_Calf_Raise",
+  "name": "Panturrilha em pé com barra",
+  "primary": "panturrilha",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "isolador",
+  "setup": "Barra no trapézio, ponta dos pés num step firme.",
+  "steps": [
+   "Desça os calcanhares.",
+   "Suba o máximo.",
+   "Segure 1 segundo."
+  ],
+  "mistakes": [
+   "Dobrar os joelhos.",
+   "Ir rápido."
+  ],
+  "images": [
+   "assets/exercises/img/panturrilha_barra/0.jpg",
+   "assets/exercises/img/panturrilha_barra/1.jpg"
+  ],
+  "equivalents": [
+   "panturrilha_em_pe",
+   "panturrilha_sentado",
+   "panturrilha_leg_press"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "abdominal_polia",
+  "sourceId": "Cable_Crunch",
+  "name": "Abdominal na polia",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Corda na polia alta. Ajoelhe de frente para a máquina segurando a corda ao lado da cabeça.",
+  "steps": [
+   "Enrole o tronco para baixo, levando os cotovelos em direção aos joelhos.",
+   "Aperte o abdômen.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Puxar com os braços.",
+   "Sentar no calcanhar em vez de enrolar a coluna."
+  ],
+  "images": [
+   "assets/exercises/img/abdominal_polia/0.jpg",
+   "assets/exercises/img/abdominal_polia/1.jpg"
+  ],
+  "equivalents": [
+   "prancha",
+   "abdominal_maquina",
+   "abdominal_supra"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "elevacao_pernas_barra",
+  "sourceId": "Hanging_Leg_Raise",
+  "name": "Elevação de pernas na barra",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "pesoCorporal",
+  "kind": "acessorio",
+  "setup": "Pendure-se na barra fixa com os braços esticados.",
+  "steps": [
+   "Suba as pernas (dobradas ou esticadas) até a altura do quadril ou mais.",
+   "Enrole o quadril no alto.",
+   "Desça devagar sem balançar."
+  ],
+  "mistakes": [
+   "Balançar o corpo.",
+   "Subir só as pernas sem enrolar o quadril."
+  ],
+  "images": [
+   "assets/exercises/img/elevacao_pernas_barra/0.jpg",
+   "assets/exercises/img/elevacao_pernas_barra/1.jpg"
+  ],
+  "equivalents": [
+   "rollout_barra",
+   "abdominal_polia",
+   "prancha"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "prancha",
+  "sourceId": "Plank",
+  "name": "Prancha",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "pesoCorporal",
+  "kind": "isolador",
+  "setup": "Antebraços no chão, cotovelos embaixo dos ombros, corpo reto. Pode colocar uma anilha nas costas.",
+  "steps": [
+   "Contraia o abdômen e os glúteos.",
+   "Segure a posição pelo tempo pedido (conte cada 5 s como 1 repetição).",
+   "Respire normalmente."
+  ],
+  "mistakes": [
+   "Quadril caído ou alto demais.",
+   "Prender a respiração."
+  ],
+  "images": [
+   "assets/exercises/img/prancha/0.jpg",
+   "assets/exercises/img/prancha/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "abdominal_maquina",
+   "abdominal_supra"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "abdominal_maquina",
+  "sourceId": "Ab_Crunch_Machine",
+  "name": "Abdominal na máquina",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "maquina",
+  "kind": "isolador",
+  "setup": "Sente na máquina e segure as pegadas.",
+  "steps": [
+   "Enrole o tronco para a frente.",
+   "Aperte o abdômen.",
+   "Volte devagar."
+  ],
+  "mistakes": [
+   "Puxar com os braços.",
+   "Ir rápido."
+  ],
+  "images": [
+   "assets/exercises/img/abdominal_maquina/0.jpg",
+   "assets/exercises/img/abdominal_maquina/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_supra"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "abdominal_supra",
+  "sourceId": "Crunches",
+  "name": "Abdominal supra",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "pesoCorporal",
+  "kind": "isolador",
+  "setup": "Deite de costas, joelhos dobrados, mãos ao lado da cabeça.",
+  "steps": [
+   "Suba os ombros do chão enrolando o tronco.",
+   "Aperte 1 segundo.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Puxar a cabeça com as mãos.",
+   "Subir o tronco inteiro."
+  ],
+  "images": [
+   "assets/exercises/img/abdominal_supra/0.jpg",
+   "assets/exercises/img/abdominal_supra/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_maquina"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "abdominal_infra",
+  "sourceId": "Reverse_Crunch",
+  "name": "Abdominal infra",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "pesoCorporal",
+  "kind": "isolador",
+  "setup": "Deite de costas, pernas dobradas no ar, mãos ao lado do corpo.",
+  "steps": [
+   "Traga os joelhos ao peito tirando o quadril do chão.",
+   "Desça devagar.",
+   "Não deixe os pés tocarem o chão."
+  ],
+  "mistakes": [
+   "Usar impulso das pernas.",
+   "Arquear a lombar."
+  ],
+  "images": [
+   "assets/exercises/img/abdominal_infra/0.jpg",
+   "assets/exercises/img/abdominal_infra/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_maquina"
+  ],
+  "loadStepKg": 0.0
+ },
+ {
+  "id": "rollout_barra",
+  "sourceId": "Barbell_Ab_Rollout_-_On_Knees",
+  "name": "Rollout com barra (ajoelhado)",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "barra",
+  "kind": "acessorio",
+  "setup": "Ajoelhe com as mãos na barra (com anilhas pequenas) embaixo dos ombros.",
+  "steps": [
+   "Role a barra à frente esticando o corpo, abdômen firme.",
+   "Vá até onde conseguir sem cair o quadril.",
+   "Volte puxando com o abdômen."
+  ],
+  "mistakes": [
+   "Lombar caindo.",
+   "Ir longe demais no começo."
+  ],
+  "images": [
+   "assets/exercises/img/rollout_barra/0.jpg",
+   "assets/exercises/img/rollout_barra/1.jpg"
+  ],
+  "equivalents": [
+   "elevacao_pernas_barra",
+   "abdominal_polia",
+   "prancha"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "pallof",
+  "sourceId": "Pallof_Press",
+  "name": "Pallof press",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "De lado para a polia na altura do peito, pegada junto ao peito.",
+  "steps": [
+   "Estique os braços à frente sem deixar o corpo girar.",
+   "Segure 2 segundos.",
+   "Volte. Troque de lado."
+  ],
+  "mistakes": [
+   "Girar o tronco.",
+   "Ficar muito perto da máquina."
+  ],
+  "images": [
+   "assets/exercises/img/pallof/0.jpg",
+   "assets/exercises/img/pallof/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "lenhador_polia",
+  "sourceId": "Standing_Cable_Wood_Chop",
+  "name": "Lenhador na polia",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "polia",
+  "kind": "isolador",
+  "setup": "Polia alta ao seu lado, pegada com as duas mãos.",
+  "steps": [
+   "Puxe na diagonal, de cima para baixo, girando o tronco.",
+   "Volte devagar.",
+   "Troque de lado."
+  ],
+  "mistakes": [
+   "Puxar só com os braços.",
+   "Girar os joelhos."
+  ],
+  "images": [
+   "assets/exercises/img/lenhador_polia/0.jpg",
+   "assets/exercises/img/lenhador_polia/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_maquina"
+  ],
+  "loadStepKg": 2.5
+ },
+ {
+  "id": "abdominal_declinado",
+  "sourceId": "Decline_Crunch",
+  "name": "Abdominal declinado",
+  "primary": "abdomen",
+  "secondary": [],
+  "equipment": "pesoCorporal",
+  "kind": "isolador",
+  "setup": "Banco declinado com os pés presos.",
+  "steps": [
+   "Enrole o tronco subindo os ombros.",
+   "Aperte 1 segundo.",
+   "Desça devagar."
+  ],
+  "mistakes": [
+   "Puxar o pescoço.",
+   "Descer de uma vez."
+  ],
+  "images": [
+   "assets/exercises/img/abdominal_declinado/0.jpg",
+   "assets/exercises/img/abdominal_declinado/1.jpg"
+  ],
+  "equivalents": [
+   "abdominal_polia",
+   "prancha",
+   "abdominal_maquina"
+  ],
+  "loadStepKg": 0.0
+ }
+]
