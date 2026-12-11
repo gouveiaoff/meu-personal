@@ -29,6 +29,7 @@ class AppState extends ChangeNotifier {
   List<ScheduledDay> _thisWeek = const [];
   int _streak = 0;
   Map<DateTime, DayStatus> _marks = const {};
+  List<(DateTime, double)> _weighIns = const [];
 
   AppState._(this.repo, this.catalog, this.clock, this.notifications);
 
@@ -60,6 +61,10 @@ class AppState extends ChangeNotifier {
   List<ScheduledDay> get thisWeek => _thisWeek;
   int get streak => _streak;
   Map<DateTime, DayStatus> get marks => _marks;
+  List<(DateTime, double)> get weighIns => _weighIns;
+
+  /// Pesou hoje?
+  bool get weighedToday => _weighIns.isNotEmpty && _weighIns.last.$1 == todayDate;
 
   PhaseInfo get phase => phaseFor(
         start: _profile?.startDate ?? todayDate,
@@ -155,6 +160,12 @@ class AppState extends ChangeNotifier {
     return decision;
   }
 
+  Future<void> addWeighIn(double kg) async {
+    await repo.addWeighIn(todayDate, kg);
+    _weighIns = await repo.weighIns();
+    notifyListeners();
+  }
+
   Future<void> addMood(MoodLevel level, {String? note}) async {
     await repo.addMood(now, level.value, note);
     notifyListeners();
@@ -170,6 +181,7 @@ class AppState extends ChangeNotifier {
   DateTime _mondayOf(DateTime d) => DateTime(d.year, d.month, d.day - (d.weekday - 1));
 
   Future<void> _recompute() async {
+    _weighIns = await repo.weighIns();
     final p = _profile;
     if (p == null) {
       _sessions = const [];

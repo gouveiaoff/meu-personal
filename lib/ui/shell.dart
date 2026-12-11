@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../app_state.dart';
 import 'onboarding/onboarding_screen.dart';
+import 'today/today_screen.dart';
 import 'theme.dart';
 import 'widgets/cards.dart';
 
@@ -50,6 +51,7 @@ class _ShellState extends State<Shell> {
   void select(int i) => setState(() => _index = i);
 
   Widget _page(int i) => switch (i) {
+        Shell.hoje => const TodayScreen(),
         Shell.dieta => const DietComingSoon(),
         _ => _Placeholder(_tabs[i].label),
       };
