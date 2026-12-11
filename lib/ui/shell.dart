@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../app_state.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'today/today_screen.dart';
+import 'workout/training_tab.dart';
 import 'theme.dart';
 import 'widgets/cards.dart';
 
@@ -52,6 +53,7 @@ class _ShellState extends State<Shell> {
 
   Widget _page(int i) => switch (i) {
         Shell.hoje => const TodayScreen(),
+        Shell.treino => const TrainingTab(),
         Shell.dieta => const DietComingSoon(),
         _ => _Placeholder(_tabs[i].label),
       };

@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:meu_personal/ui/theme.dart';
+import 'package:provider/provider.dart';
 import 'package:meu_personal/app_state.dart';
 import 'package:meu_personal/data/repository.dart';
 import 'package:meu_personal/domain/exercise.dart';
@@ -22,3 +25,25 @@ Future<AppState> makeState({Profile? profile, DateTime? now}) async {
 
 Future<AppState> pumpState(WidgetTester tester, {Profile? profile, DateTime? now}) async =>
     (await tester.runAsync(() => makeState(profile: profile, now: now)))!;
+
+/// Monta uma tela solta com o tema e o estado do app.
+Widget wrap(AppState state, Widget child) => ChangeNotifierProvider<AppState>.value(
+      value: state,
+      child: MaterialApp(theme: buildTheme(), home: child),
+    );
+
+/// Deixa o banco (sqflite ffi) terminar o que começou e redesenha.
+/// Cada passo assíncrono do banco precisa de uma volta real + um pump.
+Future<void> settleDb(WidgetTester t, {int rounds = 10}) async {
+  for (var i = 0; i < rounds; i++) {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    await t.pump();
+  }
+}
+
+/// Tela do Galaxy M23 (1080 × 2408, densidade 2,625).
+void phoneSize(WidgetTester t) {
+  t.view.physicalSize = const Size(1080, 2408);
+  t.view.devicePixelRatio = 2.625;
+  addTearDown(t.view.reset);
+}

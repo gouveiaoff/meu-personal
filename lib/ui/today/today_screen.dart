@@ -11,6 +11,7 @@ import '../day/my_day_screen.dart';
 import '../shell.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
+import '../workout/training_tab.dart';
 
 String greeting(DateTime now) => now.hour < 12
     ? 'Bom dia'
@@ -173,7 +174,7 @@ class _WorkoutCard extends StatelessWidget {
             Text('Treino feito. Mandou bem!', style: TextStyle(fontWeight: FontWeight.w700)),
           ])
         else ...[
-          PrimaryButton('Começar treino', icon: Icons.play_arrow_rounded, onPressed: () => Shell.goTo(context, Shell.treino)),
+          PrimaryButton('Começar treino', icon: Icons.play_arrow_rounded, onPressed: () => openWorkout(context, s)),
           const SizedBox(height: 8),
           Row(children: [
             Expanded(
