@@ -1,21 +1,45 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import 'app_state.dart';
+import 'data/repository.dart';
+import 'domain/exercise.dart';
+import 'services/notification_service.dart';
+import 'ui/shell.dart';
 import 'ui/theme.dart';
 
-void main() {
-  runApp(const MeuPersonalApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final notifications = NotificationService();
+  try {
+    await notifications.init();
+  } catch (e) {
+    debugPrint('notificações indisponíveis: $e');
+  }
+  final state = await AppState.load(
+    repo: await AppRepository.open(),
+    catalog: await loadCatalog(),
+    notifications: notifications,
+  );
+  runApp(MeuPersonalApp(state: state));
+  // Sempre que o app abre, os lembretes dos próximos 7 dias são refeitos.
+  state.rescheduleNotifications();
 }
 
 class MeuPersonalApp extends StatelessWidget {
-  const MeuPersonalApp({super.key});
+  final AppState state;
+  const MeuPersonalApp({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Meu Personal',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: Scaffold(body: Center(child: Text('Meu Personal', style: display(28)))),
+    return ChangeNotifierProvider<AppState>.value(
+      value: state,
+      child: MaterialApp(
+        title: 'Meu Personal',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(),
+        home: const RootGate(),
+      ),
     );
   }
 }
