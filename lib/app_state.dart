@@ -30,6 +30,7 @@ class AppState extends ChangeNotifier {
   int _streak = 0;
   Map<DateTime, DayStatus> _marks = const {};
   List<(DateTime, double)> _weighIns = const [];
+  bool _batteryGuidePending = false;
 
   AppState._(this.repo, this.catalog, this.clock, this.notifications);
 
@@ -47,6 +48,7 @@ class AppState extends ChangeNotifier {
     if (cut != null) s._cutChoice = CutChoice.values.byName(cut);
     final prefs = await repo.getSetting('notification_prefs');
     if (prefs != null) s._prefs = NotificationPrefs.fromJson(jsonDecode(prefs) as Map<String, dynamic>);
+    s._batteryGuidePending = await repo.getSetting('battery_guide_pending') == '1';
     await s._recompute();
     return s;
   }
@@ -62,6 +64,9 @@ class AppState extends ChangeNotifier {
   int get streak => _streak;
   Map<DateTime, DayStatus> get marks => _marks;
   List<(DateTime, double)> get weighIns => _weighIns;
+
+  /// O guia da bateria Samsung aparece uma vez, depois do primeiro questionário.
+  bool get batteryGuidePending => _batteryGuidePending;
 
   /// Pesou hoje?
   bool get weighedToday => _weighIns.isNotEmpty && _weighIns.last.$1 == todayDate;
@@ -115,9 +120,19 @@ class AppState extends ChangeNotifier {
 
   // ---------- escrita ----------
   Future<void> saveProfile(Profile profile) async {
+    if (_profile == null) {
+      _batteryGuidePending = true;
+      await repo.setSetting('battery_guide_pending', '1');
+    }
     await repo.saveProfile(profile);
     _profile = await repo.loadProfile();
     await _changed();
+  }
+
+  Future<void> dismissBatteryGuide() async {
+    _batteryGuidePending = false;
+    await repo.setSetting('battery_guide_pending', '0');
+    notifyListeners();
   }
 
   Future<void> setCutChoice(CutChoice c) async {

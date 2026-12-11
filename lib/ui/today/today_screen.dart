@@ -8,6 +8,8 @@ import '../../domain/day_plan.dart';
 import '../../domain/phase.dart';
 import '../../domain/workout_plan.dart';
 import '../day/my_day_screen.dart';
+import '../settings/battery_guide.dart';
+import '../settings/settings_screen.dart';
 import '../shell.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
@@ -37,12 +39,21 @@ class TodayScreen extends StatelessWidget {
             Text('${greeting(now)}, ${p.name.split(' ').first}', style: display(28)),
           ]),
         ),
-        CircleAvatar(
-          radius: 22,
-          backgroundColor: AppColors.accent,
-          child: Text(p.name.isEmpty ? '?' : p.name[0].toUpperCase(), style: display(18, color: AppColors.bg)),
+        Semantics(
+          button: true,
+          label: 'Ajustes',
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+            child: CircleAvatar(
+              radius: 22,
+              backgroundColor: AppColors.accent,
+              child: Text(p.name.isEmpty ? '?' : p.name[0].toUpperCase(), style: display(18, color: AppColors.bg)),
+            ),
+          ),
         ),
       ]),
+      if (s.batteryGuidePending) BatteryGuide(onDone: s.dismissBatteryGuide),
       _PhaseCard(phase: ph, streak: s.streak),
       if (ph.week == 39 && ph.year == 1 && s.cutChoice == CutChoice.undecided) const _CutQuestion(),
       _WorkoutCard(session: s.todaySession, status: s.todayStatus, phase: ph),

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../app_state.dart';
 import 'onboarding/onboarding_screen.dart';
+import 'progress/progress_screen.dart';
 import 'today/today_screen.dart';
 import 'workout/training_tab.dart';
 import 'theme.dart';
@@ -55,6 +56,7 @@ class _ShellState extends State<Shell> {
         Shell.hoje => const TodayScreen(),
         Shell.treino => const TrainingTab(),
         Shell.dieta => const DietComingSoon(),
+        Shell.progresso => const ProgressScreen(),
         _ => _Placeholder(_tabs[i].label),
       };
 
