@@ -43,6 +43,7 @@ dependencies:
   flutter_timezone: ^5.1.1
   permission_handler: ^13.1.1
   intl: ^0.20.3
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

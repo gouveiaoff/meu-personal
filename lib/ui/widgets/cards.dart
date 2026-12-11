@@ -154,7 +154,8 @@ class ScreenHeader extends StatelessWidget {
       );
 }
 
-/// Lista rolável com as margens padrão das telas.
+/// Página rolável com as margens padrão. Mantém todos os cartões vivos
+/// (respiração, diário e campos não se perdem ao rolar).
 class ScreenList extends StatelessWidget {
   final List<Widget> children;
   const ScreenList({super.key, required this.children});
@@ -162,11 +163,17 @@ class ScreenList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SafeArea(
         bottom: false,
-        child: ListView.separated(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(Gaps.side, 16, Gaps.side, 32),
-          itemCount: children.length,
-          separatorBuilder: (_, _) => const SizedBox(height: Gaps.block),
-          itemBuilder: (_, i) => children[i],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                if (i > 0) const SizedBox(height: Gaps.block),
+                children[i],
+              ],
+            ],
+          ),
         ),
       );
 }

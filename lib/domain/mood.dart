@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:math';
+
+import 'package:flutter/services.dart' show rootBundle;
 
 class MoodEntry {
   final DateTime at;
@@ -46,3 +49,41 @@ bool shouldSuggestPsychologist(List<MoodEntry> entries, DateTime today) {
   final hardDays = {for (final e in entries) if (e.level == MoodLevel.muitoAnsioso.value) _dayIndex(e.at)};
   return hardDays.containsAll([t, t - 1, t - 2]);
 }
+
+/// Desafio do dia (assets/mente/desafios.json).
+class Challenge {
+  final String tema;
+  final String titulo;
+  final String texto;
+  const Challenge({required this.tema, required this.titulo, required this.texto});
+
+  factory Challenge.fromJson(Map<String, dynamic> j) =>
+      Challenge(tema: j['tema'] as String, titulo: j['titulo'] as String, texto: j['texto'] as String);
+
+  String get temaLabel => switch (tema) {
+        'ansiedade' => 'Ansiedade',
+        'autonomia' => 'Autonomia',
+        'paciencia' => 'Paciência',
+        'disciplina' => 'Disciplina',
+        _ => tema,
+      };
+}
+
+/// Textos da aba Mente, embutidos no app.
+class MindContent {
+  final List<String> frases;
+  final List<Challenge> desafios;
+  const MindContent({required this.frases, required this.desafios});
+
+  static const empty = MindContent(frases: [], desafios: []);
+
+  factory MindContent.fromJson({required String frases, required String desafios}) => MindContent(
+        frases: (jsonDecode(frases) as List).cast<String>(),
+        desafios: (jsonDecode(desafios) as List).map((e) => Challenge.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+}
+
+Future<MindContent> loadMindContent() async => MindContent.fromJson(
+      frases: await rootBundle.loadString('assets/mente/frases.json'),
+      desafios: await rootBundle.loadString('assets/mente/desafios.json'),
+    );

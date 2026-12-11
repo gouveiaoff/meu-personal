@@ -21,6 +21,7 @@ class AppState extends ChangeNotifier {
   final ExerciseCatalog catalog;
   final DateTime Function() clock;
   final NotificationService? notifications;
+  final MindContent mind;
 
   Profile? _profile;
   CutChoice _cutChoice = CutChoice.undecided;
@@ -31,8 +32,10 @@ class AppState extends ChangeNotifier {
   Map<DateTime, DayStatus> _marks = const {};
   List<(DateTime, double)> _weighIns = const [];
   bool _batteryGuidePending = false;
+  List<MoodEntry> _recentMoods = const [];
+  String? _journalToday;
 
-  AppState._(this.repo, this.catalog, this.clock, this.notifications);
+  AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind);
 
   static const historyDays = 120;
 
@@ -41,8 +44,9 @@ class AppState extends ChangeNotifier {
     required ExerciseCatalog catalog,
     DateTime Function()? clock,
     NotificationService? notifications,
+    MindContent mind = MindContent.empty,
   }) async {
-    final s = AppState._(repo, catalog, clock ?? DateTime.now, notifications);
+    final s = AppState._(repo, catalog, clock ?? DateTime.now, notifications, mind);
     s._profile = await repo.loadProfile();
     final cut = await repo.getSetting('cut_choice');
     if (cut != null) s._cutChoice = CutChoice.values.byName(cut);
@@ -50,6 +54,7 @@ class AppState extends ChangeNotifier {
     if (prefs != null) s._prefs = NotificationPrefs.fromJson(jsonDecode(prefs) as Map<String, dynamic>);
     s._batteryGuidePending = await repo.getSetting('battery_guide_pending') == '1';
     await s._recompute();
+    await s._loadMind();
     return s;
   }
 
@@ -183,6 +188,35 @@ class AppState extends ChangeNotifier {
 
   Future<void> addMood(MoodLevel level, {String? note}) async {
     await repo.addMood(now, level.value, note);
+    await refreshMind();
+  }
+
+  // ---------- mente ----------
+  List<MoodEntry> get recentMoods => _recentMoods;
+
+  /// Último humor marcado hoje.
+  MoodLevel? get todayMood {
+    final today = _recentMoods.where((m) => dateOnly(m.at) == todayDate);
+    return today.isEmpty ? null : MoodLevel.fromValue(today.last.level);
+  }
+
+  bool get suggestPsychologist => shouldSuggestPsychologist(_recentMoods, now);
+
+  String? get journalToday => _journalToday;
+
+  Future<void> saveJournal(String text) async {
+    await repo.saveJournal(todayDate, text);
+    _journalToday = text;
+    notifyListeners();
+  }
+
+  Future<void> _loadMind() async {
+    _recentMoods = await repo.moodsSince(DateTime(todayDate.year, todayDate.month, todayDate.day - 7));
+    _journalToday = await repo.journal(todayDate);
+  }
+
+  Future<void> refreshMind() async {
+    await _loadMind();
     notifyListeners();
   }
 

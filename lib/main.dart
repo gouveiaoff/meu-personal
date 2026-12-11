@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'app_state.dart';
 import 'data/repository.dart';
 import 'domain/exercise.dart';
+import 'domain/mood.dart';
 import 'services/notification_service.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
     repo: await AppRepository.open(),
     catalog: await loadCatalog(),
     notifications: notifications,
+    mind: await loadMindContent(),
   );
   runApp(MeuPersonalApp(state: state));
   // Sempre que o app abre, os lembretes dos próximos 7 dias são refeitos.

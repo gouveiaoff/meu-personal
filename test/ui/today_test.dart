@@ -31,7 +31,7 @@ void main() {
     await t.pumpWidget(MeuPersonalApp(state: state));
     await t.pumpAndSettle();
     expect(find.text('Boa noite, Kaio'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('Pesagem da semana'), 300);
+    await t.ensureVisible(find.text('Pesagem da semana'));
     expect(find.text('Pesagem da semana'), findsOneWidget);
   });
 
@@ -41,7 +41,7 @@ void main() {
     await t.pumpWidget(MeuPersonalApp(state: state));
     await t.pumpAndSettle();
     expect(find.textContaining('Semana 39 de 52'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('Definir ou seguir crescendo?'), 300);
+    await t.ensureVisible(find.text('Definir ou seguir crescendo?'));
     expect(find.text('Definir ou seguir crescendo?'), findsOneWidget);
   });
 }

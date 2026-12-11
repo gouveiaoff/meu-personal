@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import 'mind/mind_screen.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'progress/progress_screen.dart';
 import 'today/today_screen.dart';
@@ -56,8 +57,8 @@ class _ShellState extends State<Shell> {
         Shell.hoje => const TodayScreen(),
         Shell.treino => const TrainingTab(),
         Shell.dieta => const DietComingSoon(),
-        Shell.progresso => const ProgressScreen(),
-        _ => _Placeholder(_tabs[i].label),
+        Shell.mente => const MindScreen(),
+        _ => const ProgressScreen(),
       };
 
   @override
@@ -145,12 +146,4 @@ class DietComingSoon extends StatelessWidget {
           ),
         ),
       ]);
-}
-
-class _Placeholder extends StatelessWidget {
-  final String title;
-  const _Placeholder(this.title);
-
-  @override
-  Widget build(BuildContext context) => ScreenList(children: [ScreenHeader(eyebrow: 'Meu Personal', title: title)]);
 }
