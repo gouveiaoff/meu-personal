@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
@@ -6,6 +7,7 @@ import 'package:sqflite/sqflite.dart';
 import '../domain/attendance.dart';
 import '../domain/mood.dart';
 import '../domain/profile.dart';
+import '../domain/progress_photos.dart';
 import '../domain/progression.dart';
 
 String _d(DateTime d) =>
@@ -18,7 +20,10 @@ class AppRepository {
   final Database _db;
   AppRepository._(this._db);
 
-  static const _schemaVersion = 1;
+  static const _schemaVersion = 2;
+
+  static const _photosTable = 'CREATE TABLE photos (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, '
+      'pose TEXT NOT NULL, bytes BLOB NOT NULL, UNIQUE (date, pose))';
 
   static Future<AppRepository> open({String? path, DatabaseFactory? factory}) async {
     final f = factory ?? databaseFactory;
@@ -41,10 +46,11 @@ class AppRepository {
           b.execute('CREATE TABLE weigh_ins (date TEXT PRIMARY KEY, kg REAL NOT NULL)');
           b.execute('CREATE TABLE moods (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, level INTEGER NOT NULL, note TEXT)');
           b.execute('CREATE TABLE journal (date TEXT PRIMARY KEY, text TEXT NOT NULL)');
+          b.execute(_photosTable);
           await b.commit(noResult: true);
         },
         onUpgrade: (db, from, to) async {
-          // Migrações da v2 entram aqui.
+          if (from < 2) await db.execute(_photosTable);
         },
       ),
     );
@@ -155,6 +161,28 @@ class AppRepository {
     return rows.isEmpty ? null : rows.first['text'] as String;
   }
 
+  // ---------- fotos de evolução ----------
+  /// Salva a foto do dia; a mesma pose no mesmo dia troca a anterior.
+  Future<int> addPhoto(DateTime day, Pose pose, Uint8List bytes) =>
+      _db.insert('photos', {'date': _d(day), 'pose': pose.name, 'bytes': bytes}, conflictAlgorithm: ConflictAlgorithm.replace);
+
+  Future<List<PhotoMeta>> photos() async {
+    final rows = await _db.query('photos', columns: ['id', 'date', 'pose'], orderBy: 'date, id');
+    return [
+      for (final r in rows)
+        PhotoMeta(id: r['id'] as int, date: _parse(r['date'] as String), pose: Pose.values.byName(r['pose'] as String)),
+    ];
+  }
+
+  Future<Uint8List?> photoBytes(int id) async {
+    final rows = await _db.query('photos', columns: ['bytes'], where: 'id = ?', whereArgs: [id]);
+    if (rows.isEmpty) return null;
+    final b = rows.first['bytes'];
+    return b is Uint8List ? b : Uint8List.fromList((b as List).cast<int>());
+  }
+
+  Future<void> deletePhoto(int id) => _db.delete('photos', where: 'id = ?', whereArgs: [id]);
+
   // ---------- configurações ----------
   Future<String?> getSetting(String key) async {
     final rows = await _db.query('settings', where: 'key = ?', whereArgs: [key]);
@@ -167,7 +195,7 @@ class AppRepository {
   // ---------- backup ----------
   static const _tables = ['profile', 'settings', 'set_logs', 'load_states', 'attendance', 'weigh_ins', 'moods', 'journal'];
 
-  /// Tudo o que está salvo, para levar a outro celular.
+  /// Tudo o que está salvo, para levar a outro celular. As fotos ficam de fora (são grandes).
   Future<Map<String, dynamic>> exportAll() async => {
         'version': _schemaVersion,
         'tables': {for (final t in _tables) t: await _db.query(t)},
@@ -176,7 +204,8 @@ class AppRepository {
   /// Troca tudo pelo backup. Confere antes; se algo estiver errado, nada muda.
   Future<void> importAll(Map<String, dynamic> backup) async {
     final tables = backup['tables'];
-    if (backup['version'] != _schemaVersion || tables is! Map) throw const FormatException('backup inválido');
+    final version = backup['version'];
+    if (version is! int || version < 1 || version > _schemaVersion || tables is! Map) throw const FormatException('backup inválido');
     final rows = <String, List<Map<String, Object?>>>{};
     for (final MapEntry(:key, :value) in tables.entries) {
       if (!_tables.contains(key) || value is! List || value.any((r) => r is! Map)) {

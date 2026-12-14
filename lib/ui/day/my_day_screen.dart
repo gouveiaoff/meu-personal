@@ -143,6 +143,7 @@ class _MyDayScreenState extends State<MyDayScreen> {
                   _toggle('dormir', 'Dormir', '30 min antes, para largar o celular', prefs.dormir, (v) => prefs.copyWith(dormir: v)),
                   _toggle('humor', 'Como você está', 'Todo dia às 20:00', prefs.humor, (v) => prefs.copyWith(humor: v)),
                   _toggle('pesagem', 'Pesagem', 'Segunda, ao acordar', prefs.pesagem, (v) => prefs.copyWith(pesagem: v)),
+                  _toggle('foto', 'Foto do mês', 'Dia ${s.photoDay ?? 1} de cada mês, ao acordar', prefs.foto, (v) => prefs.copyWith(foto: v)),
                 ]),
               ),
               if (s.calendarReminders) ...[

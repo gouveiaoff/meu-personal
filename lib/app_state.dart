@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
@@ -13,6 +14,7 @@ import 'domain/mood.dart';
 import 'domain/notifications_plan.dart';
 import 'domain/phase.dart';
 import 'domain/profile.dart';
+import 'domain/progress_photos.dart';
 import 'domain/progression.dart';
 import 'domain/supplements.dart';
 import 'domain/workout_plan.dart';
@@ -46,6 +48,8 @@ class AppState extends ChangeNotifier {
   List<String> _supplementIds = defaultSupplements;
   List<Supplement> _customSupplements = const [];
   Set<String> _takenToday = const {};
+  List<PhotoMeta> _photos = const [];
+  final _photoCache = <int, Future<Uint8List?>>{};
 
   AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind, this.foods, this.supplements,
       this.calendarReminders);
@@ -73,6 +77,7 @@ class AppState extends ChangeNotifier {
     await s._loadDiet();
     await s._recompute();
     await s._loadMind();
+    s._photos = await repo.photos();
     return s;
   }
 
@@ -392,6 +397,37 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ---------- fotos de evolução ----------
+  /// Fotos salvas, da mais antiga para a mais nova.
+  List<PhotoMeta> get photos => _photos;
+
+  Future<Uint8List?> photoBytes(int id) => _photoCache[id] ??= repo.photoBytes(id);
+
+  /// Foto de hoje na pose; tirar de novo no mesmo dia troca a anterior.
+  Future<void> addPhoto(Pose pose, Uint8List bytes) async {
+    await repo.addPhoto(todayDate, pose, bytes);
+    _photoCache.clear();
+    _photos = await repo.photos();
+    notifyListeners();
+  }
+
+  Future<void> deletePhoto(int id) async {
+    await repo.deletePhoto(id);
+    _photoCache.remove(id);
+    _photos = await repo.photos();
+    notifyListeners();
+  }
+
+  Future<CompareStats> compareStatsFor(PhotoMeta before, PhotoMeta after) async => compareStats(
+        before: before.date,
+        after: after.date,
+        weighIns: _weighIns,
+        marks: await repo.attendanceBetween(before.date, after.date),
+      );
+
+  /// Dia do mês do lembrete "Foto do mês".
+  int? get photoDay => _profile == null ? null : photoDayOfMonth(_profile!.startDate);
+
   /// Lembretes da semana como arquivo do Calendário (.ics).
   String calendarIcs() {
     final p = _profile;
@@ -401,7 +437,7 @@ class AppState extends ChangeNotifier {
         DateTime(todayDate.year, todayDate.month, todayDate.day + i).weekday:
             eventsFor(DateTime(todayDate.year, todayDate.month, todayDate.day + i)),
     };
-    return buildIcs(week: week, from: todayDate, prefs: _prefs, name: p.name.split(' ').first);
+    return buildIcs(week: week, from: todayDate, prefs: _prefs, name: p.name.split(' ').first, photoDayOfMonth: photoDay);
   }
 
   // ---------- backup ----------
@@ -433,6 +469,7 @@ class AppState extends ChangeNotifier {
     _customSupplements = const [];
     await _loadDiet();
     await _loadMind();
+    _photos = await repo.photos();
     await _changed();
   }
 
@@ -484,7 +521,8 @@ class AppState extends ChangeNotifier {
       final day = DateTime(todayDate.year, todayDate.month, todayDate.day + i);
       final events = eventsFor(day);
       final title = events.where((e) => e.kind == EventKind.treino).map((e) => e.title.replaceFirst('Treino · ', '')).firstOrNull;
-      days.add(planNotifications(date: day, now: now, events: events, prefs: _prefs, name: p.name, sessionTitle: title));
+      days.add(planNotifications(
+          date: day, now: now, events: events, prefs: _prefs, name: p.name, sessionTitle: title, photoDay: isPhotoDay(day, p.startDate)));
     }
     try {
       await service.rescheduleWeek(days);

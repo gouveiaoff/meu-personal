@@ -85,4 +85,16 @@ void main() {
     expect(n.first.body, 'Creatina 5 g · Tribulus 1 cápsula');
     expect(n.last.title, 'Suplemento: Ômega-3');
   });
+
+  test('foto do mês: no dia da foto, ao acordar; desligável', () {
+    List<PlannedNotification> p({required bool photoDay, NotificationPrefs prefs = const NotificationPrefs()}) => planNotifications(
+        date: tuesday, now: monday, events: trainingDay(), prefs: prefs, name: 'Kaio', photoDay: photoDay);
+    final n = p(photoDay: true).where((n) => n.title == 'Foto do mês').single;
+    expect(n.at, DateTime(2026, 12, 15, 5, 15));
+    expect(n.body, contains('Antes e depois'));
+    expect(p(photoDay: false).any((n) => n.title == 'Foto do mês'), isFalse);
+    expect(p(photoDay: true, prefs: const NotificationPrefs(foto: false)).any((n) => n.title == 'Foto do mês'), isFalse);
+    expect(const NotificationPrefs().foto, isTrue);
+    expect(NotificationPrefs.fromJson(const NotificationPrefs(foto: false).toJson()).foto, isFalse);
+  });
 }

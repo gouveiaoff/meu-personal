@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meu_personal/data/repository.dart';
 import 'package:meu_personal/domain/attendance.dart';
+import 'package:meu_personal/domain/progress_photos.dart';
 import 'package:meu_personal/domain/progression.dart';
+import 'dart:typed_data';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../domain/profile_test.dart' show sampleProfile;
@@ -103,5 +105,60 @@ void main() {
     final bad = {'version': 1, 'tables': {'hacker': []}};
     await expectLater(repo.importAll(bad), throwsFormatException);
     expect(await repo.getSetting('pantry'), '["frango"]');
+  });
+
+  group('fotos', () {
+    final jpg = Uint8List.fromList([0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9]);
+
+    test('salva, lista sem os bytes e lê os bytes depois', () async {
+      final id = await repo.addPhoto(DateTime(2026, 12, 14, 9), Pose.frente, jpg);
+      await repo.addPhoto(DateTime(2026, 12, 14), Pose.costas, jpg);
+      final list = await repo.photos();
+      expect([for (final p in list) (p.date, p.pose)], [(DateTime(2026, 12, 14), Pose.frente), (DateTime(2026, 12, 14), Pose.costas)]);
+      expect(await repo.photoBytes(id), jpg);
+    });
+
+    test('mesma pose no mesmo dia troca a foto', () async {
+      await repo.addPhoto(DateTime(2026, 12, 14), Pose.frente, jpg);
+      await repo.addPhoto(DateTime(2026, 12, 14), Pose.frente, Uint8List.fromList([9]));
+      final list = await repo.photos();
+      expect(list, hasLength(1));
+      expect(await repo.photoBytes(list.single.id), [9]);
+    });
+
+    test('apagar foto', () async {
+      final id = await repo.addPhoto(DateTime(2026, 12, 14), Pose.lado, jpg);
+      await repo.deletePhoto(id);
+      expect(await repo.photos(), isEmpty);
+      expect(await repo.photoBytes(id), isNull);
+    });
+
+    test('fotos não entram no backup e continuam depois de restaurar', () async {
+      await repo.addPhoto(DateTime(2026, 12, 14), Pose.frente, jpg);
+      final backup = await repo.exportAll();
+      expect((backup['tables'] as Map).containsKey('photos'), isFalse);
+      await repo.importAll(backup);
+      expect(await repo.photos(), hasLength(1));
+    });
+
+    test('backup feito na versão anterior (1) ainda restaura', () async {
+      await repo.addWeighIn(DateTime(2026, 12, 14), 72.4);
+      final backup = await repo.exportAll()..['version'] = 1;
+      await repo.importAll(backup);
+      expect(await repo.weighIns(), hasLength(1));
+    });
+
+    test('banco antigo (v1) ganha a tabela de fotos ao abrir', () async {
+      final dir = await databaseFactoryFfi.getDatabasesPath();
+      final path = '$dir/migracao_${DateTime.now().microsecondsSinceEpoch}.db';
+      final old = await databaseFactoryFfi.openDatabase(path,
+          options: OpenDatabaseOptions(version: 1, onCreate: (db, _) => db.execute('CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')));
+      await old.close();
+      final r = await AppRepository.open(path: path, factory: databaseFactoryFfi);
+      await r.addPhoto(DateTime(2026, 12, 14), Pose.frente, jpg);
+      expect(await r.photos(), hasLength(1));
+      await r.close();
+      await databaseFactoryFfi.deleteDatabase(path);
+    });
   });
 }

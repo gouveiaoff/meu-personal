@@ -2,7 +2,7 @@ import 'day_plan.dart';
 
 /// Quais lembretes o Kaio quer receber. Tudo ligado por padrão.
 class NotificationPrefs {
-  final bool acordar, treino, refeicoes, suplementos, dormir, humor, pesagem;
+  final bool acordar, treino, refeicoes, suplementos, dormir, humor, pesagem, foto;
 
   const NotificationPrefs({
     this.acordar = true,
@@ -12,6 +12,7 @@ class NotificationPrefs {
     this.dormir = true,
     this.humor = true,
     this.pesagem = true,
+    this.foto = true,
   });
 
   NotificationPrefs copyWith({
@@ -22,6 +23,7 @@ class NotificationPrefs {
     bool? dormir,
     bool? humor,
     bool? pesagem,
+    bool? foto,
   }) =>
       NotificationPrefs(
         acordar: acordar ?? this.acordar,
@@ -31,6 +33,7 @@ class NotificationPrefs {
         dormir: dormir ?? this.dormir,
         humor: humor ?? this.humor,
         pesagem: pesagem ?? this.pesagem,
+        foto: foto ?? this.foto,
       );
 
   Map<String, dynamic> toJson() => {
@@ -41,6 +44,7 @@ class NotificationPrefs {
         'dormir': dormir,
         'humor': humor,
         'pesagem': pesagem,
+        'foto': foto,
       };
 
   factory NotificationPrefs.fromJson(Map<String, dynamic> j) => NotificationPrefs(
@@ -51,6 +55,7 @@ class NotificationPrefs {
         dormir: j['dormir'] as bool? ?? true,
         humor: j['humor'] as bool? ?? true,
         pesagem: j['pesagem'] as bool? ?? true,
+        foto: j['foto'] as bool? ?? true,
       );
 }
 
@@ -65,6 +70,8 @@ class PlannedNotification {
 
 const _humorMinute = 20 * 60;
 
+const photoReminderText = 'Tire as fotos de frente, lado e costas em Progresso → Antes e depois.';
+
 List<PlannedNotification> planNotifications({
   required DateTime date,
   required DateTime now,
@@ -72,6 +79,7 @@ List<PlannedNotification> planNotifications({
   required NotificationPrefs prefs,
   required String name,
   String? sessionTitle,
+  bool photoDay = false,
 }) {
   final day = DateTime(date.year, date.month, date.day);
   final wake = events.isEmpty ? 0 : events.first.minute % 1440;
@@ -94,6 +102,7 @@ List<PlannedNotification> planNotifications({
         if (prefs.pesagem && day.weekday == DateTime.monday) {
           raw.add((at(m), 'Pesagem da semana', 'Suba na balança em jejum, depois do banheiro, e anote no app.'));
         }
+        if (prefs.foto && photoDay) raw.add((at(m), 'Foto do mês', photoReminderText));
       case EventKind.treino:
         if (prefs.treino) {
           final t = sessionTitle ?? 'Treino';

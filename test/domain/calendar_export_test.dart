@@ -93,4 +93,13 @@ void main() {
     final uids = RegExp(r'UID:(\S+)').allMatches(unfold(ics())).map((m) => m.group(1)).toList();
     expect(uids.toSet().length, uids.length);
   });
+
+  test('foto do mês: todo mês no dia do início, na hora de acordar', () {
+    final s = unfold(buildIcs(week: week(), from: from, prefs: const NotificationPrefs(), name: 'Kaio', photoDayOfMonth: 14));
+    final e = events(s).where((e) => e.contains('SUMMARY:Foto do mês')).single;
+    expect(e, contains('RRULE:FREQ=MONTHLY;BYMONTHDAY=14'));
+    expect(e, contains('DTSTART:20270114T051500'));
+    final off = buildIcs(week: week(), from: from, prefs: const NotificationPrefs(foto: false), name: 'Kaio', photoDayOfMonth: 14);
+    expect(off, isNot(contains('Foto do mês')));
+  });
 }

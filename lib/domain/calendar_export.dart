@@ -42,7 +42,8 @@ class _Item {
   final String title;
   final String description;
   final int alarmBefore;
-  const _Item(this.weekday, this.start, this.minutes, this.title, this.description, this.alarmBefore);
+  final int? monthDay;
+  const _Item(this.weekday, this.start, this.minutes, this.title, this.description, this.alarmBefore, [this.monthDay]);
 }
 
 /// Lembretes do Meu dia como eventos semanais do Calendário (.ics), com alerta.
@@ -52,6 +53,7 @@ String buildIcs({
   required DateTime from,
   required NotificationPrefs prefs,
   required String name,
+  int? photoDayOfMonth,
 }) {
   final first = DateTime(from.year, from.month, from.day);
   DateTime dayOf(int weekday) => DateTime(first.year, first.month, first.day + (weekday - first.weekday + 7) % 7);
@@ -100,6 +102,13 @@ String buildIcs({
       items.add(_Item(weekday, at(m), 15, title, list.map((e) => '${e.title} ${e.subtitle}').join(' · '), 0));
     }
   }
+  if (prefs.foto && photoDayOfMonth != null && week[first.weekday]?.isNotEmpty == true) {
+    final events = week[first.weekday]!;
+    final wake = events.firstWhere((e) => e.kind == EventKind.acordar, orElse: () => events.first).minute;
+    var day = DateTime(first.year, first.month, photoDayOfMonth);
+    if (day.isBefore(first)) day = DateTime(first.year, first.month + 1, photoDayOfMonth);
+    items.add(_Item(0, day.add(Duration(minutes: wake)), 15, 'Foto do mês', photoReminderText, 0, photoDayOfMonth));
+  }
   if (prefs.humor) {
     items.add(_Item(0, first.add(const Duration(minutes: _humorMinute)), 15, 'Como você se sente hoje?',
         'Leva 10 segundos: marque seu humor na aba Mente.', 0));
@@ -114,7 +123,10 @@ String buildIcs({
   ];
   for (var i = 0; i < items.length; i++) {
     final it = items[i];
-    final rule = it.weekday == 0 ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=${_byDay[it.weekday - 1]}';
+    final rule = it.monthDay != null
+        ? 'FREQ=MONTHLY;BYMONTHDAY=${it.monthDay}'
+        : it.weekday == 0
+            ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=${_byDay[it.weekday - 1]}';
     lines.addAll([
       'BEGIN:VEVENT',
       'UID:meupersonal-${it.weekday}-$i@meupersonal.app',
