@@ -1,0 +1,96 @@
+[
+ {
+  "id": "creatina",
+  "nome": "Creatina",
+  "dose": "3 a 5 g com água",
+  "quando": "cafe",
+  "frequencia": "todoDia",
+  "evidencia": "forte",
+  "serve": "Recarrega a energia rápida do músculo: você faz 1 ou 2 repetições a mais por série e ganha força ao longo das semanas. É o suplemento com mais pesquisa no mundo. Funciona por acúmulo, então tome todo dia, inclusive no descanso; a hora não importa.",
+  "cuidado": "Beba bastante água. A balança pode subir 1 a 2 kg nas primeiras semanas: é água dentro do músculo, não gordura."
+ },
+ {
+  "id": "whey",
+  "nome": "Whey protein",
+  "dose": "1 dose (30 g)",
+  "quando": "posTreino",
+  "frequencia": "diaDeTreino",
+  "evidencia": "forte",
+  "serve": "Proteína do leite, prática e rápida de digerir. Ajuda a bater a meta de proteína do dia, que é o que constrói músculo. Não é mágica: conta como comida e já está no seu cardápio depois do treino.",
+  "cuidado": "Se der gases ou desconforto, pode ser a lactose: troque por whey isolado."
+ },
+ {
+  "id": "pre_treino",
+  "nome": "Pré-treino",
+  "dose": "Meia dose no começo; depois 1 dose (veja o rótulo)",
+  "quando": "preTreino",
+  "frequencia": "diaDeTreino",
+  "evidencia": "moderada",
+  "serve": "Quase todo pré-treino é cafeína com alguns extras. A cafeína dá foco e disposição e melhora um pouco a força e a resistência, o que ajuda muito num treino às 6h.",
+  "cuidado": "Tem cafeína: pode acelerar o coração e piorar a ansiedade. Comece com meia dose, nunca tome depois das 14h (atrapalha o sono, e é dormindo que o músculo cresce) e não junte com café forte. Coração disparado ou mãos tremendo: pare."
+ },
+ {
+  "id": "tribulus",
+  "nome": "Tribulus",
+  "dose": "Conforme o rótulo",
+  "quando": "cafe",
+  "frequencia": "todoDia",
+  "evidencia": "fraca",
+  "serve": "Planta vendida para aumentar testosterona e músculo. Em homens saudáveis os estudos não mostraram ganho de músculo, de força nem de testosterona: a evidência é fraca. Pode tomar se quiser, mas o resultado vem do treino, da comida e do sono.",
+  "cuidado": "Se precisar cortar algum gasto, comece por este."
+ },
+ {
+  "id": "omega3",
+  "nome": "Ômega-3",
+  "dose": "2 cápsulas (1 a 2 g de EPA + DHA)",
+  "quando": "almoco",
+  "frequencia": "todoDia",
+  "evidencia": "moderada",
+  "sugestao": true,
+  "serve": "Gordura boa que vem do peixe. Se você come pouco peixe, ele cobre essa falta: faz bem ao coração e às articulações, que sofrem com treino pesado, e pode ajudar no humor.",
+  "cuidado": "Tome junto com comida para não voltar gosto de peixe."
+ },
+ {
+  "id": "vitamina_d",
+  "nome": "Vitamina D3",
+  "dose": "2.000 UI",
+  "quando": "cafe",
+  "frequencia": "todoDia",
+  "evidencia": "moderada",
+  "sugestao": true,
+  "serve": "Muita gente no Brasil tem vitamina D baixa, mesmo com sol, principalmente quem trabalha em lugar fechado. Ela baixa se liga a cansaço, imunidade fraca e ossos mais frágeis.",
+  "cuidado": "Faça um exame de sangue antes: só vale a pena se estiver baixa. Não passe de 4.000 UI por dia por conta própria."
+ },
+ {
+  "id": "magnesio",
+  "nome": "Magnésio",
+  "dose": "300 a 400 mg (glicinato ou quelato)",
+  "quando": "antesDeDormir",
+  "frequencia": "todoDia",
+  "evidencia": "moderada",
+  "sugestao": true,
+  "serve": "Ajuda o músculo a relaxar e pode melhorar a qualidade do sono, e dormir bem é quando você cresce. Quem sua muito treinando perde magnésio.",
+  "cuidado": "Óxido de magnésio solta o intestino; prefira glicinato ou quelato."
+ },
+ {
+  "id": "beta_alanina",
+  "nome": "Beta-alanina",
+  "dose": "3 a 5 g",
+  "quando": "cafe",
+  "frequencia": "todoDia",
+  "evidencia": "moderada",
+  "sugestao": true,
+  "serve": "Segura por mais tempo aquela queimação nas séries longas, de 8 a 15 repetições, então você aguenta mais repetições. Funciona por acúmulo, como a creatina.",
+  "cuidado": "Dá formigamento na pele. É inofensivo; se incomodar, divida em duas doses."
+ },
+ {
+  "id": "multivitaminico",
+  "nome": "Multivitamínico",
+  "dose": "1 cápsula",
+  "quando": "almoco",
+  "frequencia": "todoDia",
+  "evidencia": "fraca",
+  "sugestao": true,
+  "serve": "Um seguro para quando a comida fica repetitiva, como frango, ovo e arroz todo dia. Não substitui fruta e legume, mas cobre buracos de vitaminas e minerais."
+ }
+]
