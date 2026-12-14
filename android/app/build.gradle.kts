@@ -17,7 +17,8 @@ val keyProps = Properties().apply {
 
 android {
     namespace = "app.meupersonal"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications e permission_handler exigem compilar contra o Android 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
