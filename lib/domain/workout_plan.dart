@@ -109,7 +109,7 @@ List<SessionPlan> buildSessions({required Profile profile, required PhaseInfo ph
   for (final m in Muscle.values) {
     final count = sessionMuscles.where((s) => s.contains(m)).length;
     if (count == 0) continue;
-    final weekly = ((focuses.contains(m) ? 15 : 10) * factor).round();
+    final weekly = ((focuses.contains(m) ? 18 : 14) * factor).round();
     perSession[m] = (weekly / count).ceil();
   }
 
@@ -124,6 +124,9 @@ List<SessionPlan> buildSessions({required Profile profile, required PhaseInfo ph
       items.addAll(_fill(m, focuses.contains(m), perSession[m]!, k, catalog, used, split[i].$1));
     }
     _fitTime(items, profile.sessionMinutes);
+    if (!phase.isDeload) {
+      _fillTime(items, profile.sessionMinutes, muscles, focuses, catalog, used, split[i].$1, occurrence);
+    }
     sessions.add(SessionPlan(
       id: String.fromCharCode(65 + i),
       title: split[i].$1,
@@ -192,6 +195,45 @@ List<_Item> _fill(Muscle m, bool focus, int target, int k, ExerciseCatalog catal
     remaining -= sets;
   }
   return items;
+}
+
+/// Sobrou tempo? Completa com mais trabalho para os músculos do dia,
+/// na ordem do treino: primeiro outro exercício, depois uma série a mais.
+void _fillTime(List<_Item> items, int minutes, List<Muscle> muscles, Set<Muscle> focuses, ExerciseCatalog catalog,
+    Set<String> used, String title, Map<Muscle, int> occurrence) {
+  bool fits() => _minutes(items) <= minutes;
+  void insertAfterMuscle(_Item it) {
+    final last = items.lastIndexWhere((x) => x.muscle == it.muscle);
+    items.insert(last < 0 ? items.length : last + 1, it);
+  }
+
+  var changed = true;
+  while (changed) {
+    changed = false;
+    for (final m in muscles) {
+      final extra = _fill(m, focuses.contains(m), 20, (occurrence[m] ?? 0) + 1, catalog, {...used}, title)
+          .where((x) => x.exercise.kind != ExerciseKind.basico)
+          .toList();
+      if (extra.isNotEmpty) {
+        final it = extra.first..sets = _schemes[extra.first.exercise.kind]!.sets;
+        insertAfterMuscle(it);
+        if (fits()) {
+          used.add(it.exercise.id);
+          changed = true;
+          continue;
+        }
+        items.remove(it);
+      }
+      for (final it in items.where((x) => x.muscle == m && x.sets < 4)) {
+        it.sets++;
+        if (fits()) {
+          changed = true;
+          break;
+        }
+        it.sets--;
+      }
+    }
+  }
 }
 
 /// Corta até caber no tempo (spec §10.3): primeiro o que não é foco.

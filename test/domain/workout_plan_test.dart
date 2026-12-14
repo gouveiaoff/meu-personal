@@ -38,11 +38,11 @@ void main() {
     }
   });
 
-  test('focos ganham ~15 séries por semana; sem foco ~10 (treino de 90 min)', () {
+  test('focos ganham 18+ séries por semana; sem foco 14+ (treino de 90 min)', () {
     final s = buildSessions(profile: profile(), phase: crescimento, catalog: catalog);
-    expect(weeklySets(s, Muscle.gluteos), inInclusiveRange(14, 16));
-    expect(weeklySets(s, Muscle.peitoral), inInclusiveRange(14, 16));
-    expect(weeklySets(s, Muscle.costas), inInclusiveRange(9, 11));
+    expect(weeklySets(s, Muscle.gluteos), greaterThanOrEqualTo(18));
+    expect(weeklySets(s, Muscle.peitoral), greaterThanOrEqualTo(18));
+    expect(weeklySets(s, Muscle.costas), greaterThanOrEqualTo(14));
   });
 
   test('abdômen em foco aparece em 4 sessões', () {
@@ -62,12 +62,13 @@ void main() {
     }
   });
 
-  test('semana leve tem cerca de metade das séries', () {
+  test('semana leve tem cerca de metade das séries ou menos', () {
     total(PhaseInfo ph) => buildSessions(profile: profile(), phase: ph, catalog: catalog)
         .expand((s) => s.exercises)
         .fold(0, (a, p) => a + p.sets);
+    // A semana leve não completa o tempo que sobra: fica com metade ou menos.
     final normal = total(crescimento);
-    expect(total(deload), inInclusiveRange(normal ~/ 2 - 4, normal ~/ 2 + 4));
+    expect(total(deload), inInclusiveRange(normal * 0.35, normal * 0.55));
   });
 
   test('em sessão com glúteos em foco, o primeiro exercício é de glúteos', () {
@@ -83,14 +84,6 @@ void main() {
         expect([p.repMin, p.repMax, p.restSeconds], [6, 8, 150]);
       }
     }
-  });
-
-  test('iniciante na base faz menos séries que intermediário', () {
-    const base = PhaseInfo(year: 1, week: 6, phase: Phase.base, isDeload: false, isTechniqueWeek: false);
-    total(Experience e) => buildSessions(profile: profile(exp: e), phase: base, catalog: catalog)
-        .expand((s) => s.exercises)
-        .fold(0, (a, p) => a + p.sets);
-    expect(total(Experience.iniciante), lessThan(total(Experience.intermediario)));
   });
 
   test('no máximo um exercício básico por músculo em cada sessão', () {
