@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../app_state.dart';
 import '../day/my_day_screen.dart';
+import 'backup_screen.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
@@ -24,8 +25,13 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _item(context, Icons.schedule, 'Meu dia e notificações', 'Horário da academia, sono e lembretes',
               () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()))),
-          const SizedBox(height: Gaps.block),
-          const BatteryGuide(),
+          const SizedBox(height: 12),
+          _item(context, Icons.sync_alt_rounded, 'Backup e trocar de celular', 'Leve seus dados do Android para o iPhone',
+              () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BackupScreen()))),
+          if (!s.calendarReminders) ...[
+            const SizedBox(height: Gaps.block),
+            const BatteryGuide(),
+          ],
           const SizedBox(height: Gaps.block),
           const AppCard(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -41,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: Gaps.block),
           const Center(
-            child: Text('Meu Personal · v1.0 · tudo salvo só no seu celular',
+            child: Text('Meu Personal · v1.1 · tudo salvo só neste aparelho',
                 style: TextStyle(color: AppColors.muted, fontSize: 12)),
           ),
         ],

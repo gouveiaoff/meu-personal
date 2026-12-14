@@ -370,7 +370,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ];
       case 7:
         return [
-          _title('Comida', 'Como você come?', 'A dieta completa chega na versão 2, mas já deixo tudo anotado.'),
+          _title('Comida', 'Como você come?', 'O cardápio sai daqui. Depois você ajusta em Dieta → Meus alimentos.'),
           const Text('Refeições por dia', style: TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [

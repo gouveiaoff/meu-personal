@@ -76,4 +76,32 @@ void main() {
     await repo.setSetting('x', '2');
     expect(await repo.getSetting('x'), '2');
   });
+
+  test('backup leva tudo para outro banco, que fica igual', () async {
+    await repo.saveProfile(sampleProfile());
+    await repo.setAttendance(DateTime(2026, 12, 11), DayStatus.fui);
+    await repo.addSetLogs([SetLog(exerciseId: 'leg_press_45', date: DateTime(2026, 12, 11), setIndex: 0, loadKg: 160, reps: 10)]);
+    await repo.putLoadState('leg_press_45', 165, 0);
+    await repo.addWeighIn(DateTime(2026, 12, 14), 72.4);
+    await repo.addMood(DateTime(2026, 12, 14, 20), 4, 'treino bom');
+    await repo.saveJournal(DateTime(2026, 12, 14), 'Dia 1');
+    await repo.setSetting('pantry', '["frango"]');
+
+    final other = await AppRepository.open(path: inMemoryDatabasePath, factory: databaseFactoryFfi);
+    await other.setAttendance(DateTime(2026, 1, 1), DayStatus.faltei);
+    await other.importAll(await repo.exportAll());
+
+    expect(await other.exportAll(), await repo.exportAll());
+    expect((await other.loadProfile())!.name, 'Kaio');
+    expect(await other.attendanceBetween(DateTime(2026), DateTime(2027)), {DateTime(2026, 12, 11): DayStatus.fui});
+    expect((await other.lastSessionLogs('leg_press_45')).single.loadKg, 160);
+    expect(await other.journal(DateTime(2026, 12, 14)), 'Dia 1');
+  });
+
+  test('backup com tabela estranha é recusado e não apaga nada', () async {
+    await repo.setSetting('pantry', '["frango"]');
+    final bad = {'version': 1, 'tables': {'hacker': []}};
+    await expectLater(repo.importAll(bad), throwsFormatException);
+    expect(await repo.getSetting('pantry'), '["frango"]');
+  });
 }

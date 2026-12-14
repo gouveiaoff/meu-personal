@@ -27,7 +27,8 @@ class AppRepository {
       dbPath,
       options: OpenDatabaseOptions(
         version: _schemaVersion,
-        singleInstance: false,
+        // Bancos em memória separados (testes); no site o sqlite web exige instância única.
+        singleInstance: dbPath != inMemoryDatabasePath,
         onCreate: (db, _) async {
           final b = db.batch();
           b.execute('CREATE TABLE profile (id INTEGER PRIMARY KEY CHECK (id = 1), json TEXT NOT NULL)');
@@ -162,4 +163,34 @@ class AppRepository {
 
   Future<void> setSetting(String key, String value) =>
       _db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+
+  // ---------- backup ----------
+  static const _tables = ['profile', 'settings', 'set_logs', 'load_states', 'attendance', 'weigh_ins', 'moods', 'journal'];
+
+  /// Tudo o que está salvo, para levar a outro celular.
+  Future<Map<String, dynamic>> exportAll() async => {
+        'version': _schemaVersion,
+        'tables': {for (final t in _tables) t: await _db.query(t)},
+      };
+
+  /// Troca tudo pelo backup. Confere antes; se algo estiver errado, nada muda.
+  Future<void> importAll(Map<String, dynamic> backup) async {
+    final tables = backup['tables'];
+    if (backup['version'] != _schemaVersion || tables is! Map) throw const FormatException('backup inválido');
+    final rows = <String, List<Map<String, Object?>>>{};
+    for (final MapEntry(:key, :value) in tables.entries) {
+      if (!_tables.contains(key) || value is! List || value.any((r) => r is! Map)) {
+        throw FormatException('backup inválido: $key');
+      }
+      rows[key as String] = [for (final r in value) Map<String, Object?>.from(r as Map)];
+    }
+    await _db.transaction((tx) async {
+      for (final t in _tables) {
+        await tx.delete(t);
+        for (final r in rows[t] ?? const <Map<String, Object?>>[]) {
+          await tx.insert(t, r);
+        }
+      }
+    });
+  }
 }

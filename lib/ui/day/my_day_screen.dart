@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../app_state.dart';
+import '../../platform/web_bridge.dart';
 import '../../domain/day_plan.dart';
 import '../../domain/notifications_plan.dart';
 import '../theme.dart';
@@ -124,10 +125,13 @@ class _MyDayScreenState extends State<MyDayScreen> {
                 ]),
               ),
               const SizedBox(height: 24),
-              Text('Notificações', style: display(18)),
+              Text(s.calendarReminders ? 'Lembretes' : 'Notificações', style: display(18)),
               const SizedBox(height: 4),
-              const Text('Funcionam sem internet e você escolhe quais quer receber.',
-                  style: TextStyle(color: AppColors.muted, fontSize: 13)),
+              Text(
+                  s.calendarReminders
+                      ? 'No iPhone os avisos vão pelo Calendário. Escolha quais quer e toque em "Adicionar ao Calendário".'
+                      : 'Funcionam sem internet e você escolhe quais quer receber.',
+                  style: const TextStyle(color: AppColors.muted, fontSize: 13)),
               const SizedBox(height: 12),
               AppCard(
                 padding: const EdgeInsets.symmetric(vertical: 4),
@@ -141,6 +145,18 @@ class _MyDayScreenState extends State<MyDayScreen> {
                   _toggle('pesagem', 'Pesagem', 'Segunda, ao acordar', prefs.pesagem, (v) => prefs.copyWith(pesagem: v)),
                 ]),
               ),
+              if (s.calendarReminders) ...[
+                const SizedBox(height: 12),
+                PrimaryButton('Adicionar ao Calendário', icon: Icons.event_available_outlined, onPressed: () {
+                  openFile(name: 'meu-personal.ics', mime: 'text/calendar', content: s.calendarIcs(), download: false);
+                }),
+                const SizedBox(height: 8),
+                const Text(
+                  'O iPhone mostra os lembretes e pergunta se quer adicionar: toque em "Adicionar Todos". '
+                  'Mudou um horário? Apague os eventos antigos do Meu Personal no Calendário e toque de novo.',
+                  style: TextStyle(color: AppColors.muted, fontSize: 13, height: 1.4),
+                ),
+              ],
               if (s.notifications != null) ...[
                 const SizedBox(height: 12),
                 OutlineButton('Permitir notificações', icon: Icons.notifications_active_outlined, onPressed: () async {

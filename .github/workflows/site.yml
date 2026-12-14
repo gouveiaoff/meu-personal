@@ -1,0 +1,45 @@
+name: Publicar site (iPhone)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Sem CDN: tudo vem do próprio site, para o iPhone guardar e abrir offline.
+      - run: flutter build web --release --no-web-resources-cdn --base-href /meu-personal/
+
+      - name: Guardar para usar offline
+        run: python3 tool/make_sw.py build/web
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

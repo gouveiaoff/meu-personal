@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'data/repository.dart';
 import 'domain/attendance.dart';
 import 'domain/attendance.dart' as attendance show streak;
+import 'domain/calendar_export.dart';
 import 'domain/day_plan.dart';
 import 'domain/diet.dart';
 import 'domain/exercise.dart';
@@ -27,6 +28,9 @@ class AppState extends ChangeNotifier {
   final FoodCatalog foods;
   final SupplementCatalog supplements;
 
+  /// No site (iPhone) os lembretes vão para o Calendário em vez de notificações.
+  final bool calendarReminders;
+
   Profile? _profile;
   CutChoice _cutChoice = CutChoice.undecided;
   NotificationPrefs _prefs = const NotificationPrefs();
@@ -43,7 +47,8 @@ class AppState extends ChangeNotifier {
   List<Supplement> _customSupplements = const [];
   Set<String> _takenToday = const {};
 
-  AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind, this.foods, this.supplements);
+  AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind, this.foods, this.supplements,
+      this.calendarReminders);
 
   static const historyDays = 120;
 
@@ -55,9 +60,10 @@ class AppState extends ChangeNotifier {
     MindContent mind = MindContent.empty,
     FoodCatalog? foods,
     SupplementCatalog? supplements,
+    bool calendarReminders = false,
   }) async {
     final s = AppState._(repo, catalog, clock ?? DateTime.now, notifications, mind, foods ?? FoodCatalog.empty,
-        supplements ?? SupplementCatalog.empty);
+        supplements ?? SupplementCatalog.empty, calendarReminders);
     s._profile = await repo.loadProfile();
     final cut = await repo.getSetting('cut_choice');
     if (cut != null) s._cutChoice = CutChoice.values.byName(cut);
@@ -83,7 +89,7 @@ class AppState extends ChangeNotifier {
   List<(DateTime, double)> get weighIns => _weighIns;
 
   /// O guia da bateria Samsung aparece uma vez, depois do primeiro questionário.
-  bool get batteryGuidePending => _batteryGuidePending;
+  bool get batteryGuidePending => _batteryGuidePending && !calendarReminders;
 
   /// Pesou hoje?
   bool get weighedToday => _weighIns.isNotEmpty && _weighIns.last.$1 == todayDate;
@@ -384,6 +390,50 @@ class AppState extends ChangeNotifier {
   Future<void> refreshMind() async {
     await _loadMind();
     notifyListeners();
+  }
+
+  /// Lembretes da semana como arquivo do Calendário (.ics).
+  String calendarIcs() {
+    final p = _profile;
+    if (p == null) return '';
+    final week = <int, List<DayEvent>>{
+      for (var i = 0; i < 7; i++)
+        DateTime(todayDate.year, todayDate.month, todayDate.day + i).weekday:
+            eventsFor(DateTime(todayDate.year, todayDate.month, todayDate.day + i)),
+    };
+    return buildIcs(week: week, from: todayDate, prefs: _prefs, name: p.name.split(' ').first);
+  }
+
+  // ---------- backup ----------
+  static const _backupPrefix = 'MP1:';
+
+  /// Texto para copiar e colar no outro celular.
+  Future<String> backupText() async =>
+      _backupPrefix + base64Url.encode(utf8.encode(jsonEncode(await repo.exportAll())));
+
+  /// Troca tudo pelo backup colado. Texto inválido lança FormatException e não muda nada.
+  Future<void> restoreBackup(String text) async {
+    final t = text.trim();
+    if (!t.startsWith(_backupPrefix)) throw const FormatException('Isso não parece um backup do Meu Personal.');
+    final Map<String, dynamic> data;
+    try {
+      data = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(t.substring(_backupPrefix.length))))) as Map<String, dynamic>;
+    } catch (_) {
+      throw const FormatException('O backup veio incompleto. Copie de novo, inteiro.');
+    }
+    await repo.importAll(data);
+    _profile = await repo.loadProfile();
+    final cut = await repo.getSetting('cut_choice');
+    _cutChoice = cut == null ? CutChoice.undecided : CutChoice.values.byName(cut);
+    final prefs = await repo.getSetting('notification_prefs');
+    _prefs = prefs == null ? const NotificationPrefs() : NotificationPrefs.fromJson(jsonDecode(prefs) as Map<String, dynamic>);
+    _batteryGuidePending = await repo.getSetting('battery_guide_pending') == '1';
+    _pantry = defaultPantry;
+    _supplementIds = defaultSupplements;
+    _customSupplements = const [];
+    await _loadDiet();
+    await _loadMind();
+    await _changed();
   }
 
   // ---------- cálculo ----------

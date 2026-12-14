@@ -31,7 +31,7 @@ ExerciseCatalog testCatalog() =>
     _catalog ??= ExerciseCatalog.fromJson(File('assets/exercises/catalog.json').readAsStringSync());
 
 /// Estado do app com banco em memória e relógio fixo. Chame dentro de `tester.runAsync`.
-Future<AppState> makeState({Profile? profile, DateTime? now}) async {
+Future<AppState> makeState({Profile? profile, DateTime? now, bool calendarReminders = false}) async {
   sqfliteFfiInit();
   final repo = await AppRepository.open(path: inMemoryDatabasePath, factory: databaseFactoryFfi);
   if (profile != null) await repo.saveProfile(profile);
@@ -42,11 +42,12 @@ Future<AppState> makeState({Profile? profile, DateTime? now}) async {
       clock: () => clock,
       mind: testMind(),
       foods: testFoods(),
-      supplements: testSupplements());
+      supplements: testSupplements(),
+      calendarReminders: calendarReminders);
 }
 
-Future<AppState> pumpState(WidgetTester tester, {Profile? profile, DateTime? now}) async =>
-    (await tester.runAsync(() => makeState(profile: profile, now: now)))!;
+Future<AppState> pumpState(WidgetTester tester, {Profile? profile, DateTime? now, bool calendarReminders = false}) async =>
+    (await tester.runAsync(() => makeState(profile: profile, now: now, calendarReminders: calendarReminders)))!;
 
 /// Monta uma tela solta com o tema e o estado do app.
 Widget wrap(AppState state, Widget child) => ChangeNotifierProvider<AppState>.value(
