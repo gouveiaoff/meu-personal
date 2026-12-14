@@ -42,13 +42,38 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
       // Conta ao sw.js qual motor de desenho este aparelho usou, para guardar só ele (offline).
-      var tellEngine = function () {
-        navigator.serviceWorker.ready.then(function (reg) {
-          var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; });
-          if (reg.active) reg.active.postMessage({ type: 'engine', urls: urls });
+      // A sessão só "manda" na lista (e apaga o motor que sobra) se a página e o sw.js que a
+      // serviu são da mesma versão; logo depois de uma atualização, o aviso só soma.
+      var PAGE_VERSION = '__SW_VERSION__';
+      var loadController = navigator.serviceWorker.controller;
+      var framed = false;
+      var askVersion = function (sw) {
+        return new Promise(function (resolve) {
+          if (!sw) return resolve(null);
+          var ch = new MessageChannel();
+          var t = setTimeout(function () { resolve(null); }, 1500);
+          ch.port1.onmessage = function (e) { clearTimeout(t); resolve(e.data); };
+          sw.postMessage({ type: 'version' }, [ch.port2]);
         });
       };
-      window.addEventListener('flutter-first-frame', function () { setTimeout(tellEngine, 1500); });
+      var tellEngine = function (replace) {
+        navigator.serviceWorker.ready.then(function (reg) {
+          var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; });
+          var msg = { type: 'engine', urls: urls, replace: replace, version: PAGE_VERSION };
+          if (reg.active) reg.active.postMessage(msg);
+          var ctl = navigator.serviceWorker.controller;
+          if (ctl && ctl !== reg.active) ctl.postMessage(msg);
+        });
+      };
+      window.addEventListener('flutter-first-frame', function () {
+        framed = true;
+        setTimeout(function () {
+          askVersion(loadController).then(function (v) { tellEngine(v === PAGE_VERSION); });
+        }, 1500);
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (framed) setTimeout(function () { tellEngine(false); }, 500);
+      });
     }
   </script>
   <script src="flutter_bootstrap.js" async></script>
