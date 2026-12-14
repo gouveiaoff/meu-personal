@@ -13,6 +13,7 @@ import '../settings/settings_screen.dart';
 import '../shell.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
+import '../widgets/motion.dart';
 import '../workout/training_tab.dart';
 
 String greeting(DateTime now) => now.hour < 12
@@ -107,15 +108,7 @@ class _PhaseCard extends StatelessWidget {
           Text('Semana ${phase.week} de 52', style: const TextStyle(color: AppColors.muted2, fontSize: 13)),
         ]),
         const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(99),
-          child: LinearProgressIndicator(
-            value: phase.week / 52,
-            minHeight: 8,
-            backgroundColor: AppColors.card2,
-            color: AppColors.accent,
-          ),
-        ),
+        AnimatedBar(value: phase.week / 52),
         const SizedBox(height: 12),
         Row(children: [
           const Icon(Icons.local_fire_department, color: AppColors.accent, size: 18),

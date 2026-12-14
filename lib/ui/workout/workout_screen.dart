@@ -10,6 +10,7 @@ import '../../domain/workout_plan.dart';
 import '../exercise/exercise_detail_screen.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
+import '../widgets/motion.dart';
 import 'rest_timer.dart';
 
 class _SetDone {
@@ -207,15 +208,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         children: [
           Text('$doneCount de ${_plans.length} exercícios', style: const TextStyle(color: AppColors.muted2)),
           const SizedBox(height: 8),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: _plans.isEmpty ? 0 : doneCount / _plans.length,
-              minHeight: 6,
-              backgroundColor: AppColors.card2,
-              color: AppColors.accent,
-            ),
-          ),
+          AnimatedBar(value: _plans.isEmpty ? 0 : doneCount / _plans.length, minHeight: 6),
           for (var e = 0; e < _plans.length; e++) ...[
             const SizedBox(height: Gaps.block),
             _exerciseCard(e),

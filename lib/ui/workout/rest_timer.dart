@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import '../widgets/motion.dart';
 
 String formatRest(int seconds) {
   final s = seconds < 0 ? 0 : seconds;
@@ -58,33 +59,44 @@ class _RestTimerBarState extends State<RestTimerBar> {
         borderRadius: BorderRadius.circular(Gaps.cardRadius),
         border: Border.all(color: AppColors.accent, width: 2),
       ),
-      child: Row(children: [
-        SizedBox(
-          width: 40,
-          height: 40,
-          child: CircularProgressIndicator(
-            value: _total == 0 ? 0 : _left / _total,
-            strokeWidth: 4,
-            backgroundColor: AppColors.line,
-            color: AppColors.accent,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            height: 40,
+            // O anel anda sem parar (não pula de segundo em segundo).
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 1, end: _total == 0 ? 0 : _left / _total),
+              duration: motion(context, const Duration(seconds: 1)),
+              builder: (c, v, _) => CircularProgressIndicator(
+                value: v,
+                strokeWidth: 4,
+                backgroundColor: AppColors.line,
+                color: AppColors.accent,
+              ),
+            ),
           ),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            const Text('Descanso', style: TextStyle(color: AppColors.muted, fontSize: 13)),
-            Text(formatRest(_left), style: display(26, color: AppColors.accent)),
-          ]),
-        ),
-        TextButton(
-          onPressed: () => setState(() {
-            _left += 15;
-            _total += 15;
-          }),
-          child: const Text('+15 s'),
-        ),
-        TextButton(onPressed: widget.onFinished, child: const Text('Pular')),
-      ]),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Descanso', style: TextStyle(color: AppColors.muted, fontSize: 13)),
+                Text(formatRest(_left), style: display(26, color: AppColors.accent)),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () => setState(() {
+              _left += 15;
+              _total += 15;
+            }),
+            child: const Text('+15 s'),
+          ),
+          TextButton(onPressed: widget.onFinished, child: const Text('Pular')),
+        ],
+      ),
     );
   }
 }

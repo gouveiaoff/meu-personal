@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'motion.dart';
 
 /// Cartão padrão do Estilo A.
 class AppCard extends StatelessWidget {
@@ -22,7 +23,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(Gaps.cardRadius);
-    return Material(
+    final card = Material(
       color: color,
       borderRadius: radius,
       child: InkWell(
@@ -35,6 +36,7 @@ class AppCard extends StatelessWidget {
         ),
       ),
     );
+    return onTap == null ? card : Pressable(child: card);
   }
 }
 
@@ -46,9 +48,9 @@ class Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.2),
-      );
+    text.toUpperCase(),
+    style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1.2),
+  );
 }
 
 /// Chip arredondado; selecionado fica com borda verde.
@@ -65,30 +67,34 @@ class AppChip extends StatelessWidget {
     return Semantics(
       button: onTap != null,
       selected: selected,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(99),
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: Gaps.minTouch),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.card2 : Colors.transparent,
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: selected ? AppColors.accent : AppColors.line, width: 2),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (leading != null) ...[leading!, const SizedBox(width: 8)],
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? AppColors.text : AppColors.muted2,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 14,
+      child: Pop(
+        trigger: selected,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(99),
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: motion(context, const Duration(milliseconds: 180)),
+            constraints: const BoxConstraints(minHeight: Gaps.minTouch),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: selected ? AppColors.card2 : Colors.transparent,
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: selected ? AppColors.accent : AppColors.line, width: 2),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (leading != null) ...[leading!, const SizedBox(width: 8)],
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? AppColors.text : AppColors.muted2,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -104,12 +110,15 @@ class PrimaryButton extends StatelessWidget {
   const PrimaryButton(this.label, {super.key, this.onPressed, this.icon});
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: double.infinity,
-        child: icon == null
-            ? FilledButton(onPressed: onPressed, child: Text(label))
-            : FilledButton.icon(onPressed: onPressed, icon: Icon(icon), label: Text(label)),
-      );
+  Widget build(BuildContext context) => Pressable(
+    enabled: onPressed != null,
+    child: SizedBox(
+      width: double.infinity,
+      child: icon == null
+          ? FilledButton(onPressed: onPressed, child: Text(label))
+          : FilledButton.icon(onPressed: onPressed, icon: Icon(icon), label: Text(label)),
+    ),
+  );
 }
 
 /// Botão com contorno verde, largura total.
@@ -121,11 +130,11 @@ class OutlineButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: double.infinity,
-        child: icon == null
-            ? OutlinedButton(onPressed: onPressed, child: Text(label))
-            : OutlinedButton.icon(onPressed: onPressed, icon: Icon(icon), label: Text(label)),
-      );
+    width: double.infinity,
+    child: icon == null
+        ? OutlinedButton(onPressed: onPressed, child: Text(label))
+        : OutlinedButton.icon(onPressed: onPressed, icon: Icon(icon), label: Text(label)),
+  );
 }
 
 /// Cabeçalho de tela: rótulo pequeno + título grande.
@@ -137,21 +146,24 @@ class ScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(eyebrow, style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w500)),
-                const SizedBox(height: 4),
-                Text(title, style: display(28)),
-              ],
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              eyebrow,
+              style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w500),
             ),
-          ),
-          ?trailing,
-        ],
-      );
+            const SizedBox(height: 4),
+            Text(title, style: display(28)),
+          ],
+        ),
+      ),
+      ?trailing,
+    ],
+  );
 }
 
 /// Página rolável com as margens padrão. Mantém todos os cartões vivos
@@ -162,18 +174,18 @@ class ScreenList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Gaps.side, 16, Gaps.side, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var i = 0; i < children.length; i++) ...[
-                if (i > 0) const SizedBox(height: Gaps.block),
-                children[i],
-              ],
-            ],
-          ),
-        ),
-      );
+    bottom: false,
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(Gaps.side, 16, Gaps.side, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const SizedBox(height: Gaps.block),
+            Entrance(index: i, child: children[i]),
+          ],
+        ],
+      ),
+    ),
+  );
 }

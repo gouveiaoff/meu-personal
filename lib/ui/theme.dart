@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'widgets/motion.dart';
+
 /// Cores do Estilo A ("Energia"), aprovado pelo Kaio.
 class AppColors {
   static const bg = Color(0xFF0E0F12);
@@ -44,6 +46,14 @@ ThemeData buildTheme() {
   final base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: _body);
   return base.copyWith(
     scaffoldBackgroundColor: AppColors.bg,
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: FadeSlidePageTransitionsBuilder(),
+      TargetPlatform.iOS: FadeSlidePageTransitionsBuilder(),
+      TargetPlatform.macOS: FadeSlidePageTransitionsBuilder(),
+      TargetPlatform.linux: FadeSlidePageTransitionsBuilder(),
+      TargetPlatform.windows: FadeSlidePageTransitionsBuilder(),
+      TargetPlatform.fuchsia: FadeSlidePageTransitionsBuilder(),
+    }),
     textTheme: base.textTheme.apply(fontFamily: _body, bodyColor: AppColors.text, displayColor: AppColors.text),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

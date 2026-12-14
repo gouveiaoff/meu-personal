@@ -9,6 +9,7 @@ import 'progress/progress_screen.dart';
 import 'today/today_screen.dart';
 import 'workout/training_tab.dart';
 import 'theme.dart';
+import 'widgets/motion.dart';
 
 /// Abre o questionário sem perfil; senão, as 5 abas.
 class RootGate extends StatelessWidget {
@@ -54,20 +55,70 @@ class _ShellState extends State<Shell> {
   void select(int i) => setState(() => _index = i);
 
   Widget _page(int i) => switch (i) {
-        Shell.hoje => const TodayScreen(),
-        Shell.treino => const TrainingTab(),
-        Shell.dieta => const DietScreen(),
-        Shell.mente => const MindScreen(),
-        _ => const ProgressScreen(),
-      };
+    Shell.hoje => const TodayScreen(),
+    Shell.treino => const TrainingTab(),
+    Shell.dieta => const DietScreen(),
+    Shell.mente => const MindScreen(),
+    _ => const ProgressScreen(),
+  };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _index, children: [for (var i = 0; i < _tabs.length; i++) _page(i)]),
+      body: IndexedStack(
+        index: _index,
+        children: [for (var i = 0; i < _tabs.length; i++) _TabFade(active: i == _index, child: _page(i))],
+      ),
       bottomNavigationBar: _BottomBar(index: _index, onTap: select),
     );
   }
+}
+
+/// A aba que entra aparece com um leve movimento; as escondidas ficam pausadas (sem gastar quadros).
+class _TabFade extends StatefulWidget {
+  final bool active;
+  final Widget child;
+  const _TabFade({required this.active, required this.child});
+
+  @override
+  State<_TabFade> createState() => _TabFadeState();
+}
+
+class _TabFadeState extends State<_TabFade> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+    value: 1,
+  );
+  late final Animation<double> _curve = CurvedAnimation(parent: _c, curve: enterCurve);
+  late final Animation<Offset> _slide = Tween(begin: const Offset(0, 0.015), end: Offset.zero).animate(_curve);
+
+  @override
+  void didUpdateWidget(_TabFade old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active) {
+      if (reduceMotion(context)) {
+        _c.value = 1;
+      } else {
+        _c.forward(from: 0);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TickerMode(
+    enabled: widget.active,
+    child: FadeTransition(
+      opacity: _curve,
+      child: SlideTransition(position: _slide, child: widget.child),
+    ),
+  );
 }
 
 class _BottomBar extends StatelessWidget {
@@ -98,8 +149,16 @@ class _BottomBar extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(i == index ? _tabs[i].activeIcon : _tabs[i].icon,
-                              color: i == index ? AppColors.accent : AppColors.muted, size: 24),
+                          AnimatedScale(
+                            scale: i == index ? 1.12 : 1,
+                            duration: motion(context, const Duration(milliseconds: 200)),
+                            curve: Curves.easeOutBack,
+                            child: Icon(
+                              i == index ? _tabs[i].activeIcon : _tabs[i].icon,
+                              color: i == index ? AppColors.accent : AppColors.muted,
+                              size: 24,
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             _tabs[i].label,
