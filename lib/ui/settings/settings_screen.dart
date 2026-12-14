@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: Gaps.block),
           const Center(
-            child: Text('Meu Personal · v1.1 · tudo salvo só neste aparelho',
+            child: Text('Meu Personal · v1.2 · tudo salvo só neste aparelho',
                 style: TextStyle(color: AppColors.muted, fontSize: 12)),
           ),
         ],

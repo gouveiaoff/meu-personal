@@ -45,4 +45,15 @@ void main() {
     await s.restoreBackup(await s.backupText());
     expect(s.photos, hasLength(1));
   });
+
+  test('sem pesagem no começo, o peso do questionário vale como o "antes"', () async {
+    final s = await fresh();
+    await s.saveProfile(sampleProfile());
+    final start = s.profile!.startDate;
+    final st = await s.compareStatsFor(
+      PhotoMeta(id: 1, date: start, pose: Pose.frente),
+      PhotoMeta(id: 2, date: DateTime(start.year, start.month + 1, start.day), pose: Pose.frente),
+    );
+    expect(st.kgBefore, s.profile!.weightKg);
+  });
 }

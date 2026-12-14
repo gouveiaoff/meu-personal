@@ -417,12 +417,21 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<CompareStats> compareStatsFor(PhotoMeta before, PhotoMeta after) async => compareStats(
-        before: before.date,
-        after: after.date,
-        weighIns: _weighIns,
-        marks: await repo.attendanceBetween(before.date, after.date),
-      );
+  /// O peso do questionário conta como a primeira pesagem (início do plano), se não houver outra nesse dia.
+  Future<CompareStats> compareStatsFor(PhotoMeta before, PhotoMeta after) async {
+    final p = _profile;
+    final start = p == null ? null : dateOnly(p.startDate);
+    final weighIns = [
+      if (p != null && !_weighIns.any((w) => dateOnly(w.$1) == start)) (start!, p.weightKg),
+      ..._weighIns,
+    ];
+    return compareStats(
+      before: before.date,
+      after: after.date,
+      weighIns: weighIns,
+      marks: await repo.attendanceBetween(before.date, after.date),
+    );
+  }
 
   /// Dia do mês do lembrete "Foto do mês".
   int? get photoDay => _profile == null ? null : photoDayOfMonth(_profile!.startDate);
