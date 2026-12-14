@@ -50,9 +50,16 @@ Future<AppState> pumpState(WidgetTester tester, {Profile? profile, DateTime? now
     (await tester.runAsync(() => makeState(profile: profile, now: now, calendarReminders: calendarReminders)))!;
 
 /// Monta uma tela solta com o tema e o estado do app.
-Widget wrap(AppState state, Widget child) => ChangeNotifierProvider<AppState>.value(
+/// Animações desligadas por padrão ("reduzir movimento"), para os testes verem o estado final.
+Widget wrap(AppState state, Widget child, {bool animations = false}) => ChangeNotifierProvider<AppState>.value(
       value: state,
-      child: MaterialApp(theme: buildTheme(), home: child),
+      child: MaterialApp(
+        theme: buildTheme(),
+        home: child,
+        builder: animations
+            ? null
+            : (c, w) => MediaQuery(data: MediaQuery.of(c).copyWith(disableAnimations: true), child: w!),
+      ),
     );
 
 /// Deixa o banco (sqflite ffi) terminar o que começou e redesenha.

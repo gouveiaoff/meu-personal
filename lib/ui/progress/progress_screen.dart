@@ -7,6 +7,7 @@ import '../exercise/exercise_detail_screen.dart' show fmtKg;
 import '../settings/settings_screen.dart';
 import '../theme.dart';
 import '../widgets/cards.dart';
+import '../photos/photos_card.dart';
 import 'attendance_view.dart';
 
 /// Aba Progresso: presença e pesagens.
@@ -16,7 +17,7 @@ class ProgressScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ScreenList(children: [
         ScreenHeader(
-          eyebrow: 'Presença e pesagens',
+          eyebrow: 'Fotos, presença e pesagens',
           title: 'Progresso',
           trailing: IconButton(
             tooltip: 'Ajustes',
@@ -24,6 +25,7 @@ class ProgressScreen extends StatelessWidget {
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
           ),
         ),
+        const PhotosCard(),
         const AttendanceView(),
         const _WeighIns(),
       ]);
