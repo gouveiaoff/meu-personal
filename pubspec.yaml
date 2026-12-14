@@ -88,6 +88,7 @@ flutter:
   assets:
     - assets/exercises/catalog.json
     - assets/mente/
+    - assets/dieta/
     - assets/exercises/img/elevacao_pelvica_barra/
     - assets/exercises/img/ponte_glutea_barra/
     - assets/exercises/img/agachamento_bulgaro/
