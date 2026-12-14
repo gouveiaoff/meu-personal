@@ -26,6 +26,8 @@ jobs:
           channel: stable
           cache: true
 
+      - name: SQLite para os testes do banco
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test

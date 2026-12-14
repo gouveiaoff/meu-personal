@@ -93,7 +93,7 @@ void main() {
     await next(t); // comida
     expect(find.text('Montar meu plano'), findsOneWidget);
     await t.tap(find.text('Montar meu plano'));
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await settleDb(t, rounds: 20);
     await t.pumpAndSettle();
 
     final p = state.profile!;

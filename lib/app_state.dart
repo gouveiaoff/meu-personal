@@ -125,13 +125,24 @@ class AppState extends ChangeNotifier {
 
   // ---------- escrita ----------
   Future<void> saveProfile(Profile profile) async {
-    if (_profile == null) {
+    final first = _profile == null;
+    if (first) {
       _batteryGuidePending = true;
       await repo.setSetting('battery_guide_pending', '1');
     }
     await repo.saveProfile(profile);
     _profile = await repo.loadProfile();
+    // Android 13+ só mostra notificações depois que o usuário permite.
+    if (first) await _askNotificationPermission();
     await _changed();
+  }
+
+  Future<void> _askNotificationPermission() async {
+    try {
+      await notifications?.requestPermissions();
+    } catch (e) {
+      debugPrint('permissão de notificação não pedida: $e');
+    }
   }
 
   Future<void> dismissBatteryGuide() async {
