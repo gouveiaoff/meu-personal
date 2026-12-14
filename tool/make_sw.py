@@ -45,10 +45,23 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Primeiro o que está guardado (abre na hora, até sem internet); se faltar, busca e guarda.
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // A página: com internet, sempre a mais nova (traz as correções); sem internet, a guardada.
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put('./', copy));
+        }
+        return res;
+      }).catch(() => caches.match('./')),
+    );
+    return;
+  }
+  // O resto: primeiro o que está guardado (abre na hora, até sem internet); se faltar, busca e guarda.
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) =>
       hit ||
@@ -58,7 +71,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
         }
         return res;
-      }).catch(() => (req.mode === 'navigate' ? caches.match('./') : Response.error())),
+      }).catch(() => Response.error()),
     ),
   );
 });
