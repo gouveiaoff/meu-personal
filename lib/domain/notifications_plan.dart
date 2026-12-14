@@ -85,6 +85,7 @@ List<PlannedNotification> planNotifications({
   DateTime at(int absMinute) => day.add(Duration(minutes: absMinute));
 
   final raw = <(DateTime, String, String)>[];
+  final supplements = <int, List<DayEvent>>{};
   for (final e in events) {
     final m = abs(e.minute);
     switch (e.kind) {
@@ -101,7 +102,7 @@ List<PlannedNotification> planNotifications({
       case EventKind.refeicao:
         if (prefs.refeicoes) raw.add((at(m), 'Hora de comer: ${e.title}', e.subtitle));
       case EventKind.suplemento:
-        if (prefs.suplementos) raw.add((at(m), 'Suplemento: ${e.title}', e.subtitle));
+        if (prefs.suplementos) (supplements[m] ??= []).add(e);
       case EventKind.dormir:
         if (prefs.dormir) {
           raw.add((at(m - 30), 'Hora de ir dormir', 'Larga o celular, $name. Em 30 min é hora de dormir.'));
@@ -110,6 +111,16 @@ List<PlannedNotification> planNotifications({
       case EventKind.trabalho:
       case EventKind.telas:
         break;
+    }
+  }
+  // Vários suplementos no mesmo horário: um lembrete só.
+  for (final MapEntry(key: m, value: list) in supplements.entries) {
+    if (list.length == 1) {
+      raw.add((at(m), 'Suplemento: ${list.first.title}', list.first.subtitle));
+    } else {
+      final names = list.map((e) => e.title).toList();
+      final title = '${names.sublist(0, names.length - 1).join(', ')} e ${names.last}';
+      raw.add((at(m), 'Suplementos: $title', list.map((e) => '${e.title} ${e.subtitle}').join(' · ')));
     }
   }
   if (prefs.humor) {

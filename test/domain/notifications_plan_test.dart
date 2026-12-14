@@ -71,4 +71,18 @@ void main() {
     expect(NotificationPrefs.fromJson(p.toJson()).treino, isTrue);
     expect(NotificationPrefs.fromJson(const {}).dormir, isTrue);
   });
+
+  test('suplementos no mesmo horário viram um só lembrete', () {
+    const ev = [
+      DayEvent(minute: 450, kind: EventKind.suplemento, title: 'Creatina', subtitle: '5 g'),
+      DayEvent(minute: 450, kind: EventKind.suplemento, title: 'Tribulus', subtitle: '1 cápsula'),
+      DayEvent(minute: 780, kind: EventKind.suplemento, title: 'Ômega-3', subtitle: '2 cápsulas'),
+    ];
+    final n = planNotifications(
+        date: tuesday, now: monday, events: ev, prefs: const NotificationPrefs(humor: false), name: 'Kaio');
+    expect(n, hasLength(2));
+    expect(n.first.title, 'Suplementos: Creatina e Tribulus');
+    expect(n.first.body, 'Creatina 5 g · Tribulus 1 cápsula');
+    expect(n.last.title, 'Suplemento: Ômega-3');
+  });
 }

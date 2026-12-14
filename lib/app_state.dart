@@ -6,12 +6,14 @@ import 'data/repository.dart';
 import 'domain/attendance.dart';
 import 'domain/attendance.dart' as attendance show streak;
 import 'domain/day_plan.dart';
+import 'domain/diet.dart';
 import 'domain/exercise.dart';
 import 'domain/mood.dart';
 import 'domain/notifications_plan.dart';
 import 'domain/phase.dart';
 import 'domain/profile.dart';
 import 'domain/progression.dart';
+import 'domain/supplements.dart';
 import 'domain/workout_plan.dart';
 import 'services/notification_service.dart';
 
@@ -22,6 +24,8 @@ class AppState extends ChangeNotifier {
   final DateTime Function() clock;
   final NotificationService? notifications;
   final MindContent mind;
+  final FoodCatalog foods;
+  final SupplementCatalog supplements;
 
   Profile? _profile;
   CutChoice _cutChoice = CutChoice.undecided;
@@ -34,8 +38,12 @@ class AppState extends ChangeNotifier {
   bool _batteryGuidePending = false;
   List<MoodEntry> _recentMoods = const [];
   String? _journalToday;
+  List<String> _pantry = defaultPantry;
+  List<String> _supplementIds = defaultSupplements;
+  List<Supplement> _customSupplements = const [];
+  Set<String> _takenToday = const {};
 
-  AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind);
+  AppState._(this.repo, this.catalog, this.clock, this.notifications, this.mind, this.foods, this.supplements);
 
   static const historyDays = 120;
 
@@ -45,14 +53,18 @@ class AppState extends ChangeNotifier {
     DateTime Function()? clock,
     NotificationService? notifications,
     MindContent mind = MindContent.empty,
+    FoodCatalog? foods,
+    SupplementCatalog? supplements,
   }) async {
-    final s = AppState._(repo, catalog, clock ?? DateTime.now, notifications, mind);
+    final s = AppState._(repo, catalog, clock ?? DateTime.now, notifications, mind, foods ?? FoodCatalog.empty,
+        supplements ?? SupplementCatalog.empty);
     s._profile = await repo.loadProfile();
     final cut = await repo.getSetting('cut_choice');
     if (cut != null) s._cutChoice = CutChoice.values.byName(cut);
     final prefs = await repo.getSetting('notification_prefs');
     if (prefs != null) s._prefs = NotificationPrefs.fromJson(jsonDecode(prefs) as Map<String, dynamic>);
     s._batteryGuidePending = await repo.getSetting('battery_guide_pending') == '1';
+    await s._loadDiet();
     await s._recompute();
     await s._loadMind();
     return s;
@@ -114,14 +126,150 @@ class AppState extends ChangeNotifier {
 
   DayStatus? get todayStatus => _marks[todayDate];
 
-  List<DayEvent> eventsFor(DateTime day) {
+  /// O dia sem suplementos e com as refeições genéricas.
+  (List<DayEvent>, bool)? _baseDay(DateTime day) {
     final p = _profile;
-    if (p == null) return const [];
+    if (p == null) return null;
     final s = sessionById(dayEntry(day)?.sessionId);
-    return buildDay(profile: p, isTrainingDay: s != null, sessionTitle: s?.title);
+    return (buildDay(profile: p, isTrainingDay: s != null, sessionTitle: s?.title), s != null);
+  }
+
+  /// Linha do tempo do dia: refeições com o cardápio e os suplementos do Kaio.
+  List<DayEvent> eventsFor(DateTime day) {
+    final base = _baseDay(day);
+    if (base == null) return const [];
+    final (events, training) = base;
+    final menu = {for (final m in _menu(day, events, training)) m.minute: m};
+    final out = [
+      for (final e in events)
+        if ((e.kind == EventKind.refeicao || e.kind == EventKind.preTreino) && menu[e.minute] != null)
+          DayEvent(minute: e.minute, kind: e.kind, title: e.title, subtitle: menu[e.minute]!.summary)
+        else
+          e,
+      ...supplementEvents(mine: mySupplements, day: events, isTrainingDay: training),
+    ];
+    final wake = events.first.minute;
+    int rel(DayEvent e) => (e.minute - wake + 1440) % 1440;
+    // Estável: o suplemento fica logo depois da refeição do mesmo horário.
+    final indexed = out.indexed.toList()
+      ..sort((a, b) {
+        final c = rel(a.$2).compareTo(rel(b.$2));
+        return c != 0 ? c : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, e) in indexed) e];
   }
 
   List<DayEvent> get today => eventsFor(todayDate);
+
+  // ---------- dieta ----------
+  /// Ids dos alimentos marcados em "Meus alimentos".
+  List<String> get pantry => _pantry;
+  List<Food> get pantryFoods => [for (final id in _pantry) if (foods.maybe(id) != null) foods.maybe(id)!];
+
+  MacroTargets? get targets {
+    final p = _profile;
+    return p == null ? null : targetsFor(p, phase);
+  }
+
+  List<MealPlan> _menu(DateTime day, List<DayEvent> events, bool training) {
+    final p = _profile;
+    final t = targets;
+    if (p == null || t == null || foods.all.isEmpty) return const [];
+    return buildMenu(
+      targets: t,
+      pantry: pantryFoods,
+      meals: mealSlotsFrom(events),
+      isTrainingDay: training,
+      dayIndex: dateOnly(day).difference(dateOnly(p.startDate)).inDays.abs(),
+      excluded: p.excludedFoods.toSet(),
+    );
+  }
+
+  List<MealPlan> menuFor(DateTime day) {
+    final base = _baseDay(day);
+    return base == null ? const [] : _menu(day, base.$1, base.$2);
+  }
+
+  List<MealPlan> get todayMenu => menuFor(todayDate);
+
+  List<Supplement> get mySupplements => [
+        for (final id in _supplementIds)
+          if (supplements.byId(id) case final s?) s else ...[for (final c in _customSupplements) if (c.id == id) c],
+      ];
+
+  List<Supplement> get supplementSuggestions =>
+      [for (final s in supplements.suggestions) if (!_supplementIds.contains(s.id)) s];
+
+  /// Suplementos que o Kaio do catálogo ainda não tem (nem sugestões).
+  List<Supplement> get otherCatalogSupplements =>
+      [for (final s in supplements.all) if (!s.suggestion && !_supplementIds.contains(s.id)) s];
+
+  Set<String> get takenToday => _takenToday;
+
+  String get _takenKey => 'taken_${todayDate.toIso8601String().substring(0, 10)}';
+
+  Future<void> _loadDiet() async {
+    final pantry = await repo.getSetting('pantry');
+    if (pantry != null) _pantry = (jsonDecode(pantry) as List).cast<String>();
+    final ids = await repo.getSetting('my_supplements');
+    if (ids != null) _supplementIds = (jsonDecode(ids) as List).cast<String>();
+    final custom = await repo.getSetting('custom_supplements');
+    if (custom != null) {
+      _customSupplements = [
+        for (final j in jsonDecode(custom) as List) Supplement.fromJson(j as Map<String, dynamic>),
+      ];
+    }
+    final taken = await repo.getSetting(_takenKey);
+    _takenToday = taken == null ? {} : (jsonDecode(taken) as List).cast<String>().toSet();
+  }
+
+  Future<void> togglePantry(String foodId) async {
+    _pantry = _pantry.contains(foodId) ? [..._pantry.where((x) => x != foodId)] : [..._pantry, foodId];
+    await repo.setSetting('pantry', jsonEncode(_pantry));
+    await _changed();
+  }
+
+  Future<void> _saveSupplements() async {
+    await repo.setSetting('my_supplements', jsonEncode(_supplementIds));
+    await repo.setSetting('custom_supplements', jsonEncode([for (final c in _customSupplements) c.toJson()]));
+    await _changed();
+  }
+
+  Future<void> addSupplement(String id) async {
+    if (_supplementIds.contains(id)) return;
+    _supplementIds = [..._supplementIds, id];
+    await _saveSupplements();
+  }
+
+  /// Tira da lista. Um suplemento próprio é apagado de vez.
+  Future<void> removeSupplement(String id) async {
+    _supplementIds = [..._supplementIds.where((x) => x != id)];
+    _customSupplements = [..._customSupplements.where((c) => c.id != id)];
+    await _saveSupplements();
+  }
+
+  Future<String> addCustomSupplement({
+    required String name,
+    required String dose,
+    required SupplementSlot slot,
+    SupplementFrequency frequency = SupplementFrequency.todoDia,
+    String purpose = '',
+  }) async {
+    final id = 'custom-${now.microsecondsSinceEpoch}-${_customSupplements.length}';
+    _customSupplements = [
+      ..._customSupplements,
+      Supplement(id: id, name: name.trim(), purpose: purpose.trim(), dose: dose.trim(), slot: slot, frequency: frequency, custom: true),
+    ];
+    _supplementIds = [..._supplementIds, id];
+    await _saveSupplements();
+    return id;
+  }
+
+  Future<void> toggleTaken(String id) async {
+    _takenToday = _takenToday.contains(id) ? ({..._takenToday}..remove(id)) : {..._takenToday, id};
+    await repo.setSetting(_takenKey, jsonEncode(_takenToday.toList()));
+    notifyListeners();
+  }
 
   // ---------- escrita ----------
   Future<void> saveProfile(Profile profile) async {

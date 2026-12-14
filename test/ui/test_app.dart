@@ -6,9 +6,11 @@ import 'package:meu_personal/ui/theme.dart';
 import 'package:provider/provider.dart';
 import 'package:meu_personal/app_state.dart';
 import 'package:meu_personal/data/repository.dart';
+import 'package:meu_personal/domain/diet.dart';
 import 'package:meu_personal/domain/exercise.dart';
 import 'package:meu_personal/domain/mood.dart';
 import 'package:meu_personal/domain/profile.dart';
+import 'package:meu_personal/domain/supplements.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 MindContent? _mind;
@@ -16,6 +18,13 @@ MindContent testMind() => _mind ??= MindContent.fromJson(
       frases: File('assets/mente/frases.json').readAsStringSync(),
       desafios: File('assets/mente/desafios.json').readAsStringSync(),
     );
+
+FoodCatalog? _foods;
+FoodCatalog testFoods() => _foods ??= FoodCatalog.fromJson(File('assets/dieta/alimentos.json').readAsStringSync());
+
+SupplementCatalog? _supps;
+SupplementCatalog testSupplements() =>
+    _supps ??= SupplementCatalog.fromJson(File('assets/dieta/suplementos.json').readAsStringSync());
 
 ExerciseCatalog? _catalog;
 ExerciseCatalog testCatalog() =>
@@ -27,7 +36,13 @@ Future<AppState> makeState({Profile? profile, DateTime? now}) async {
   final repo = await AppRepository.open(path: inMemoryDatabasePath, factory: databaseFactoryFfi);
   if (profile != null) await repo.saveProfile(profile);
   final clock = now ?? DateTime(2026, 12, 24, 7);
-  return AppState.load(repo: repo, catalog: testCatalog(), clock: () => clock, mind: testMind());
+  return AppState.load(
+      repo: repo,
+      catalog: testCatalog(),
+      clock: () => clock,
+      mind: testMind(),
+      foods: testFoods(),
+      supplements: testSupplements());
 }
 
 Future<AppState> pumpState(WidgetTester tester, {Profile? profile, DateTime? now}) async =>

@@ -135,7 +135,7 @@ class _MyDayScreenState extends State<MyDayScreen> {
                   _toggle('acordar', 'Acordar', 'No horário de acordar', prefs.acordar, (v) => prefs.copyWith(acordar: v)),
                   _toggle('treino', 'Treino', '15 min antes', prefs.treino, (v) => prefs.copyWith(treino: v)),
                   _toggle('refeicoes', 'Refeições', 'Na hora de cada refeição', prefs.refeicoes, (v) => prefs.copyWith(refeicoes: v)),
-                  _toggle('suplementos', 'Suplementos', 'Creatina e whey', prefs.suplementos, (v) => prefs.copyWith(suplementos: v)),
+                  _toggle('suplementos', 'Suplementos', 'Os que você marcou na Dieta', prefs.suplementos, (v) => prefs.copyWith(suplementos: v)),
                   _toggle('dormir', 'Dormir', '30 min antes, para largar o celular', prefs.dormir, (v) => prefs.copyWith(dormir: v)),
                   _toggle('humor', 'Como você está', 'Todo dia às 20:00', prefs.humor, (v) => prefs.copyWith(humor: v)),
                   _toggle('pesagem', 'Pesagem', 'Segunda, ao acordar', prefs.pesagem, (v) => prefs.copyWith(pesagem: v)),

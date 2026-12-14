@@ -55,7 +55,6 @@ List<DayEvent> buildDay({required Profile profile, required bool isTrainingDay, 
     breakfast = wake + 30;
     events.add(DayEvent(minute: breakfast, kind: EventKind.refeicao, title: 'Café da manhã', subtitle: 'Sem pressa, dia de descanso'));
   }
-  events.add(DayEvent(minute: breakfast + 5, kind: EventKind.suplemento, title: 'Creatina', subtitle: '5 g com água'));
   events.add(DayEvent(
       minute: profile.workMinute, kind: EventKind.trabalho, title: 'Trabalho', subtitle: 'Começa às ${formatMinute(profile.workMinute)}'));
 
