@@ -41,6 +41,14 @@
     // Guarda o app no aparelho para abrir sem internet.
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+      // Conta ao sw.js qual motor de desenho este aparelho usou, para guardar só ele (offline).
+      var tellEngine = function () {
+        navigator.serviceWorker.ready.then(function (reg) {
+          var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; });
+          if (reg.active) reg.active.postMessage({ type: 'engine', urls: urls });
+        });
+      };
+      window.addEventListener('flutter-first-frame', function () { setTimeout(tellEngine, 1500); });
     }
   </script>
   <script src="flutter_bootstrap.js" async></script>

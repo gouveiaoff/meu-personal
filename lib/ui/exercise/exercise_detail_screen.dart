@@ -20,6 +20,8 @@ class ExerciseImage extends StatelessWidget {
   Widget build(BuildContext context) => Image.asset(
         path,
         height: height,
+        // Miniatura: decodifica só o tamanho que aparece (menos memória, lista mais lisa).
+        cacheHeight: height == null ? null : (height! * MediaQuery.devicePixelRatioOf(context)).round(),
         fit: BoxFit.cover,
         errorBuilder: (_, _, _) => Container(
           height: height,

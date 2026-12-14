@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:meu_personal/ui/theme.dart';
@@ -18,5 +20,11 @@ void main() {
 
   test('texto padrão usa Inter', () {
     expect(buildTheme().textTheme.bodyMedium?.fontFamily, 'Inter');
+  });
+
+  test('fontes só com as letras latinas: cada uma com menos de 120 KB', () {
+    for (final f in Directory('assets/fonts').listSync().whereType<File>()) {
+      expect(f.lengthSync(), lessThan(120 * 1024), reason: f.path);
+    }
   });
 }

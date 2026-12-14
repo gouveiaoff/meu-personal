@@ -56,6 +56,19 @@ void main() {
     }
   });
 
+  test('fotos dos exercícios são leves (WebP, até 60 KB cada, menos de 6 MB no total)', () {
+    var total = 0;
+    for (final e in catalog.all) {
+      for (final img in e.images) {
+        expect(img, endsWith('.webp'), reason: img);
+        final size = File(img).lengthSync();
+        expect(size, lessThanOrEqualTo(60 * 1024), reason: img);
+        total += size;
+      }
+    }
+    expect(total, lessThan(6 * 1000 * 1000));
+  });
+
   test('passo de carga: 5 kg em pernas/glúteos com barra ou máquina, 0 no peso do corpo, 2,5 no resto', () {
     for (final e in catalog.all) {
       final heavyLower = (e.primary == Muscle.coxas || e.primary == Muscle.gluteos) &&

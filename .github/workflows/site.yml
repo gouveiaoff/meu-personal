@@ -32,7 +32,7 @@ jobs:
       - run: flutter pub get
 
       # Sem CDN: tudo vem do próprio site, para o iPhone guardar e abrir offline.
-      - run: flutter build web --release --no-web-resources-cdn --base-href /meu-personal/
+      - run: flutter build web --wasm --release --no-web-resources-cdn --base-href /meu-personal/
 
       - name: Guardar para usar offline
         run: python3 tool/make_sw.py build/web

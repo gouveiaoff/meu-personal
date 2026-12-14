@@ -23,4 +23,11 @@ void main() {
     await t.scrollUntilVisible(find.text('Erros comuns'), 200);
     expect(find.text('Erros comuns'), findsOneWidget);
   });
+
+  testWidgets('miniatura decodifica no tamanho em que aparece', (t) async {
+    await t.pumpWidget(const MaterialApp(home: ExerciseImage('assets/exercises/img/prancha/0.webp', height: 56)));
+    final img = t.widget<Image>(find.byType(Image));
+    expect(img.image, isA<ResizeImage>());
+    expect((img.image as ResizeImage).height, (56 * t.view.devicePixelRatio).round());
+  });
 }

@@ -21,8 +21,8 @@
    "Descer rápido e quicar no chão."
   ],
   "images": [
-   "assets/exercises/img/elevacao_pelvica_barra/0.jpg",
-   "assets/exercises/img/elevacao_pelvica_barra/1.jpg"
+   "assets/exercises/img/elevacao_pelvica_barra/0.webp",
+   "assets/exercises/img/elevacao_pelvica_barra/1.webp"
   ],
   "equivalents": [
    "stiff_barra",
@@ -52,8 +52,8 @@
    "Tirar os ombros do chão."
   ],
   "images": [
-   "assets/exercises/img/ponte_glutea_barra/0.jpg",
-   "assets/exercises/img/ponte_glutea_barra/1.jpg"
+   "assets/exercises/img/ponte_glutea_barra/0.webp",
+   "assets/exercises/img/ponte_glutea_barra/1.webp"
   ],
   "equivalents": [
    "agachamento_bulgaro",
@@ -84,8 +84,8 @@
    "Empurrar com a perna de trás."
   ],
   "images": [
-   "assets/exercises/img/agachamento_bulgaro/0.jpg",
-   "assets/exercises/img/agachamento_bulgaro/1.jpg"
+   "assets/exercises/img/agachamento_bulgaro/0.webp",
+   "assets/exercises/img/agachamento_bulgaro/1.webp"
   ],
   "equivalents": [
    "ponte_glutea_barra",
@@ -117,8 +117,8 @@
    "Afastar a barra do corpo."
   ],
   "images": [
-   "assets/exercises/img/stiff_barra/0.jpg",
-   "assets/exercises/img/stiff_barra/1.jpg"
+   "assets/exercises/img/stiff_barra/0.webp",
+   "assets/exercises/img/stiff_barra/1.webp"
   ],
   "equivalents": [
    "elevacao_pelvica_barra",
@@ -146,8 +146,8 @@
    "Deixar o peso bater na volta."
   ],
   "images": [
-   "assets/exercises/img/abducao_maquina/0.jpg",
-   "assets/exercises/img/abducao_maquina/1.jpg"
+   "assets/exercises/img/abducao_maquina/0.webp",
+   "assets/exercises/img/abducao_maquina/1.webp"
   ],
   "equivalents": [
    "coice_polia",
@@ -175,8 +175,8 @@
    "Balançar o corpo."
   ],
   "images": [
-   "assets/exercises/img/coice_polia/0.jpg",
-   "assets/exercises/img/coice_polia/1.jpg"
+   "assets/exercises/img/coice_polia/0.webp",
+   "assets/exercises/img/coice_polia/1.webp"
   ],
   "equivalents": [
    "abducao_maquina",
@@ -206,8 +206,8 @@
    "Agachar em vez de levar o quadril para trás."
   ],
   "images": [
-   "assets/exercises/img/pull_through_polia/0.jpg",
-   "assets/exercises/img/pull_through_polia/1.jpg"
+   "assets/exercises/img/pull_through_polia/0.webp",
+   "assets/exercises/img/pull_through_polia/1.webp"
   ],
   "equivalents": [
    "ponte_glutea_barra",
@@ -239,8 +239,8 @@
    "Puxar a barra com os braços."
   ],
   "images": [
-   "assets/exercises/img/levantamento_terra_sumo/0.jpg",
-   "assets/exercises/img/levantamento_terra_sumo/1.jpg"
+   "assets/exercises/img/levantamento_terra_sumo/0.webp",
+   "assets/exercises/img/levantamento_terra_sumo/1.webp"
   ],
   "equivalents": [
    "elevacao_pelvica_barra",
@@ -270,8 +270,8 @@
    "Banco alto demais."
   ],
   "images": [
-   "assets/exercises/img/subida_banco_halteres/0.jpg",
-   "assets/exercises/img/subida_banco_halteres/1.jpg"
+   "assets/exercises/img/subida_banco_halteres/0.webp",
+   "assets/exercises/img/subida_banco_halteres/1.webp"
   ],
   "equivalents": [
    "ponte_glutea_barra",
@@ -302,8 +302,8 @@
    "Arredondar as costas no fundo."
   ],
   "images": [
-   "assets/exercises/img/agachamento_livre/0.jpg",
-   "assets/exercises/img/agachamento_livre/1.jpg"
+   "assets/exercises/img/agachamento_livre/0.webp",
+   "assets/exercises/img/agachamento_livre/1.webp"
   ],
   "equivalents": [
    "agachamento_frontal",
@@ -336,8 +336,8 @@
    "Muito peso e descer só um pouquinho."
   ],
   "images": [
-   "assets/exercises/img/leg_press_45/0.jpg",
-   "assets/exercises/img/leg_press_45/1.jpg"
+   "assets/exercises/img/leg_press_45/0.webp",
+   "assets/exercises/img/leg_press_45/1.webp"
   ],
   "equivalents": [
    "hack_maquina",
@@ -367,8 +367,8 @@
    "Descer pouco."
   ],
   "images": [
-   "assets/exercises/img/hack_maquina/0.jpg",
-   "assets/exercises/img/hack_maquina/1.jpg"
+   "assets/exercises/img/hack_maquina/0.webp",
+   "assets/exercises/img/hack_maquina/1.webp"
   ],
   "equivalents": [
    "leg_press_45",
@@ -399,8 +399,8 @@
    "Inclinar o tronco para a frente."
   ],
   "images": [
-   "assets/exercises/img/agachamento_frontal/0.jpg",
-   "assets/exercises/img/agachamento_frontal/1.jpg"
+   "assets/exercises/img/agachamento_frontal/0.webp",
+   "assets/exercises/img/agachamento_frontal/1.webp"
   ],
   "equivalents": [
    "agachamento_livre",
@@ -428,8 +428,8 @@
    "Tirar o quadril do banco."
   ],
   "images": [
-   "assets/exercises/img/cadeira_extensora/0.jpg",
-   "assets/exercises/img/cadeira_extensora/1.jpg"
+   "assets/exercises/img/cadeira_extensora/0.webp",
+   "assets/exercises/img/cadeira_extensora/1.webp"
   ],
   "equivalents": [
    "mesa_flexora",
@@ -457,8 +457,8 @@
    "Voltar rápido."
   ],
   "images": [
-   "assets/exercises/img/mesa_flexora/0.jpg",
-   "assets/exercises/img/mesa_flexora/1.jpg"
+   "assets/exercises/img/mesa_flexora/0.webp",
+   "assets/exercises/img/mesa_flexora/1.webp"
   ],
   "equivalents": [
    "cadeira_extensora",
@@ -486,8 +486,8 @@
    "Fazer só meia amplitude."
   ],
   "images": [
-   "assets/exercises/img/cadeira_flexora/0.jpg",
-   "assets/exercises/img/cadeira_flexora/1.jpg"
+   "assets/exercises/img/cadeira_flexora/0.webp",
+   "assets/exercises/img/cadeira_flexora/1.webp"
   ],
   "equivalents": [
    "cadeira_extensora",
@@ -517,8 +517,8 @@
    "Joelho da frente caindo para dentro."
   ],
   "images": [
-   "assets/exercises/img/afundo_halteres/0.jpg",
-   "assets/exercises/img/afundo_halteres/1.jpg"
+   "assets/exercises/img/afundo_halteres/0.webp",
+   "assets/exercises/img/afundo_halteres/1.webp"
   ],
   "equivalents": [
    "leg_press_45",
@@ -548,8 +548,8 @@
    "Halteres longe das pernas."
   ],
   "images": [
-   "assets/exercises/img/stiff_halteres/0.jpg",
-   "assets/exercises/img/stiff_halteres/1.jpg"
+   "assets/exercises/img/stiff_halteres/0.webp",
+   "assets/exercises/img/stiff_halteres/1.webp"
   ],
   "equivalents": [
    "leg_press_45",
@@ -579,8 +579,8 @@
    "Descer pouco."
   ],
   "images": [
-   "assets/exercises/img/agachamento_smith/0.jpg",
-   "assets/exercises/img/agachamento_smith/1.jpg"
+   "assets/exercises/img/agachamento_smith/0.webp",
+   "assets/exercises/img/agachamento_smith/1.webp"
   ],
   "equivalents": [
    "leg_press_45",
@@ -608,8 +608,8 @@
    "Usar impulso."
   ],
   "images": [
-   "assets/exercises/img/cadeira_adutora/0.jpg",
-   "assets/exercises/img/cadeira_adutora/1.jpg"
+   "assets/exercises/img/cadeira_adutora/0.webp",
+   "assets/exercises/img/cadeira_adutora/1.webp"
   ],
   "equivalents": [
    "cadeira_extensora",
@@ -641,8 +641,8 @@
    "Cotovelos totalmente abertos, a 90° do corpo."
   ],
   "images": [
-   "assets/exercises/img/supino_reto_barra/0.jpg",
-   "assets/exercises/img/supino_reto_barra/1.jpg"
+   "assets/exercises/img/supino_reto_barra/0.webp",
+   "assets/exercises/img/supino_reto_barra/1.webp"
   ],
   "equivalents": [
    "supino_inclinado_barra",
@@ -673,8 +673,8 @@
    "Tirar o quadril do banco."
   ],
   "images": [
-   "assets/exercises/img/supino_inclinado_barra/0.jpg",
-   "assets/exercises/img/supino_inclinado_barra/1.jpg"
+   "assets/exercises/img/supino_inclinado_barra/0.webp",
+   "assets/exercises/img/supino_inclinado_barra/1.webp"
   ],
   "equivalents": [
    "supino_reto_barra",
@@ -705,8 +705,8 @@
    "Bater os halteres no alto."
   ],
   "images": [
-   "assets/exercises/img/supino_inclinado_halteres/0.jpg",
-   "assets/exercises/img/supino_inclinado_halteres/1.jpg"
+   "assets/exercises/img/supino_inclinado_halteres/0.webp",
+   "assets/exercises/img/supino_inclinado_halteres/1.webp"
   ],
   "equivalents": [
    "supino_reto_halteres",
@@ -737,8 +737,8 @@
    "Descer rápido."
   ],
   "images": [
-   "assets/exercises/img/supino_reto_halteres/0.jpg",
-   "assets/exercises/img/supino_reto_halteres/1.jpg"
+   "assets/exercises/img/supino_reto_halteres/0.webp",
+   "assets/exercises/img/supino_reto_halteres/1.webp"
   ],
   "equivalents": [
    "supino_inclinado_halteres",
@@ -768,8 +768,8 @@
    "Voltar rápido."
   ],
   "images": [
-   "assets/exercises/img/supino_maquina/0.jpg",
-   "assets/exercises/img/supino_maquina/1.jpg"
+   "assets/exercises/img/supino_maquina/0.webp",
+   "assets/exercises/img/supino_maquina/1.webp"
   ],
   "equivalents": [
    "supino_inclinado_halteres",
@@ -799,8 +799,8 @@
    "Quicar a barra."
   ],
   "images": [
-   "assets/exercises/img/supino_declinado/0.jpg",
-   "assets/exercises/img/supino_declinado/1.jpg"
+   "assets/exercises/img/supino_declinado/0.webp",
+   "assets/exercises/img/supino_declinado/1.webp"
   ],
   "equivalents": [
    "supino_inclinado_halteres",
@@ -828,8 +828,8 @@
    "Descer demais e forçar o ombro."
   ],
   "images": [
-   "assets/exercises/img/crucifixo_halteres/0.jpg",
-   "assets/exercises/img/crucifixo_halteres/1.jpg"
+   "assets/exercises/img/crucifixo_halteres/0.webp",
+   "assets/exercises/img/crucifixo_halteres/1.webp"
   ],
   "equivalents": [
    "crossover_polia",
@@ -857,8 +857,8 @@
    "Balançar o corpo."
   ],
   "images": [
-   "assets/exercises/img/crossover_polia/0.jpg",
-   "assets/exercises/img/crossover_polia/1.jpg"
+   "assets/exercises/img/crossover_polia/0.webp",
+   "assets/exercises/img/crossover_polia/1.webp"
   ],
   "equivalents": [
    "crucifixo_halteres",
@@ -886,8 +886,8 @@
    "Tirar as costas do encosto."
   ],
   "images": [
-   "assets/exercises/img/voador_maquina/0.jpg",
-   "assets/exercises/img/voador_maquina/1.jpg"
+   "assets/exercises/img/voador_maquina/0.webp",
+   "assets/exercises/img/voador_maquina/1.webp"
   ],
   "equivalents": [
    "crucifixo_halteres",
@@ -915,8 +915,8 @@
    "Pegar peso demais."
   ],
   "images": [
-   "assets/exercises/img/crucifixo_inclinado_polia/0.jpg",
-   "assets/exercises/img/crucifixo_inclinado_polia/1.jpg"
+   "assets/exercises/img/crucifixo_inclinado_polia/0.webp",
+   "assets/exercises/img/crucifixo_inclinado_polia/1.webp"
   ],
   "equivalents": [
    "crucifixo_halteres",
@@ -947,8 +947,8 @@
    "Fazer só meia descida."
   ],
   "images": [
-   "assets/exercises/img/flexao_bracos/0.jpg",
-   "assets/exercises/img/flexao_bracos/1.jpg"
+   "assets/exercises/img/flexao_bracos/0.webp",
+   "assets/exercises/img/flexao_bracos/1.webp"
   ],
   "equivalents": [
    "supino_inclinado_halteres",
@@ -978,8 +978,8 @@
    "Puxar atrás da nuca."
   ],
   "images": [
-   "assets/exercises/img/puxada_frente/0.jpg",
-   "assets/exercises/img/puxada_frente/1.jpg"
+   "assets/exercises/img/puxada_frente/0.webp",
+   "assets/exercises/img/puxada_frente/1.webp"
   ],
   "equivalents": [
    "puxada_triangulo",
@@ -1009,8 +1009,8 @@
    "Não esticar os braços na volta."
   ],
   "images": [
-   "assets/exercises/img/puxada_triangulo/0.jpg",
-   "assets/exercises/img/puxada_triangulo/1.jpg"
+   "assets/exercises/img/puxada_triangulo/0.webp",
+   "assets/exercises/img/puxada_triangulo/1.webp"
   ],
   "equivalents": [
    "puxada_frente",
@@ -1040,8 +1040,8 @@
    "Levantar o tronco a cada repetição."
   ],
   "images": [
-   "assets/exercises/img/remada_curvada/0.jpg",
-   "assets/exercises/img/remada_curvada/1.jpg"
+   "assets/exercises/img/remada_curvada/0.webp",
+   "assets/exercises/img/remada_curvada/1.webp"
   ],
   "equivalents": [
    "remada_cavalinho",
@@ -1071,8 +1071,8 @@
    "Encolher os ombros."
   ],
   "images": [
-   "assets/exercises/img/remada_baixa/0.jpg",
-   "assets/exercises/img/remada_baixa/1.jpg"
+   "assets/exercises/img/remada_baixa/0.webp",
+   "assets/exercises/img/remada_baixa/1.webp"
   ],
   "equivalents": [
    "puxada_frente",
@@ -1102,8 +1102,8 @@
    "Puxar até o peito em vez da cintura."
   ],
   "images": [
-   "assets/exercises/img/remada_unilateral/0.jpg",
-   "assets/exercises/img/remada_unilateral/1.jpg"
+   "assets/exercises/img/remada_unilateral/0.webp",
+   "assets/exercises/img/remada_unilateral/1.webp"
   ],
   "equivalents": [
    "puxada_frente",
@@ -1133,8 +1133,8 @@
    "Usar o impulso das pernas."
   ],
   "images": [
-   "assets/exercises/img/remada_cavalinho/0.jpg",
-   "assets/exercises/img/remada_cavalinho/1.jpg"
+   "assets/exercises/img/remada_cavalinho/0.webp",
+   "assets/exercises/img/remada_cavalinho/1.webp"
   ],
   "equivalents": [
    "remada_curvada",
@@ -1164,8 +1164,8 @@
    "Fazer só meia descida."
   ],
   "images": [
-   "assets/exercises/img/barra_fixa/0.jpg",
-   "assets/exercises/img/barra_fixa/1.jpg"
+   "assets/exercises/img/barra_fixa/0.webp",
+   "assets/exercises/img/barra_fixa/1.webp"
   ],
   "equivalents": [
    "remada_curvada",
@@ -1197,8 +1197,8 @@
    "Hiperestender a lombar no alto."
   ],
   "images": [
-   "assets/exercises/img/levantamento_terra/0.jpg",
-   "assets/exercises/img/levantamento_terra/1.jpg"
+   "assets/exercises/img/levantamento_terra/0.webp",
+   "assets/exercises/img/levantamento_terra/1.webp"
   ],
   "equivalents": [
    "remada_curvada",
@@ -1228,8 +1228,8 @@
    "Encolher os ombros."
   ],
   "images": [
-   "assets/exercises/img/remada_maquina/0.jpg",
-   "assets/exercises/img/remada_maquina/1.jpg"
+   "assets/exercises/img/remada_maquina/0.webp",
+   "assets/exercises/img/remada_maquina/1.webp"
   ],
   "equivalents": [
    "puxada_frente",
@@ -1257,8 +1257,8 @@
    "Usar o tronco para puxar."
   ],
   "images": [
-   "assets/exercises/img/pulldown_braco_reto/0.jpg",
-   "assets/exercises/img/pulldown_braco_reto/1.jpg"
+   "assets/exercises/img/pulldown_braco_reto/0.webp",
+   "assets/exercises/img/pulldown_braco_reto/1.webp"
   ],
   "equivalents": [
    "encolhimento_barra",
@@ -1286,8 +1286,8 @@
    "Dobrar os cotovelos."
   ],
   "images": [
-   "assets/exercises/img/encolhimento_barra/0.jpg",
-   "assets/exercises/img/encolhimento_barra/1.jpg"
+   "assets/exercises/img/encolhimento_barra/0.webp",
+   "assets/exercises/img/encolhimento_barra/1.webp"
   ],
   "equivalents": [
    "pulldown_braco_reto",
@@ -1317,8 +1317,8 @@
    "Descer pouco."
   ],
   "images": [
-   "assets/exercises/img/desenvolvimento_halteres/0.jpg",
-   "assets/exercises/img/desenvolvimento_halteres/1.jpg"
+   "assets/exercises/img/desenvolvimento_halteres/0.webp",
+   "assets/exercises/img/desenvolvimento_halteres/1.webp"
   ],
   "equivalents": [
    "desenvolvimento_barra",
@@ -1348,8 +1348,8 @@
    "Usar impulso das pernas."
   ],
   "images": [
-   "assets/exercises/img/desenvolvimento_barra/0.jpg",
-   "assets/exercises/img/desenvolvimento_barra/1.jpg"
+   "assets/exercises/img/desenvolvimento_barra/0.webp",
+   "assets/exercises/img/desenvolvimento_barra/1.webp"
   ],
   "equivalents": [
    "desenvolvimento_halteres",
@@ -1379,8 +1379,8 @@
    "Travar os cotovelos com força."
   ],
   "images": [
-   "assets/exercises/img/desenvolvimento_maquina/0.jpg",
-   "assets/exercises/img/desenvolvimento_maquina/1.jpg"
+   "assets/exercises/img/desenvolvimento_maquina/0.webp",
+   "assets/exercises/img/desenvolvimento_maquina/1.webp"
   ],
   "equivalents": [
    "desenvolvimento_arnold",
@@ -1410,8 +1410,8 @@
    "Arquear a lombar."
   ],
   "images": [
-   "assets/exercises/img/desenvolvimento_arnold/0.jpg",
-   "assets/exercises/img/desenvolvimento_arnold/1.jpg"
+   "assets/exercises/img/desenvolvimento_arnold/0.webp",
+   "assets/exercises/img/desenvolvimento_arnold/1.webp"
   ],
   "equivalents": [
    "desenvolvimento_maquina",
@@ -1439,8 +1439,8 @@
    "Balançar o corpo para subir."
   ],
   "images": [
-   "assets/exercises/img/elevacao_lateral/0.jpg",
-   "assets/exercises/img/elevacao_lateral/1.jpg"
+   "assets/exercises/img/elevacao_lateral/0.webp",
+   "assets/exercises/img/elevacao_lateral/1.webp"
   ],
   "equivalents": [
    "elevacao_lateral_polia",
@@ -1468,8 +1468,8 @@
    "Subir acima do ombro."
   ],
   "images": [
-   "assets/exercises/img/elevacao_lateral_polia/0.jpg",
-   "assets/exercises/img/elevacao_lateral_polia/1.jpg"
+   "assets/exercises/img/elevacao_lateral_polia/0.webp",
+   "assets/exercises/img/elevacao_lateral_polia/1.webp"
   ],
   "equivalents": [
    "elevacao_lateral",
@@ -1497,8 +1497,8 @@
    "Subir acima da cabeça."
   ],
   "images": [
-   "assets/exercises/img/elevacao_frontal/0.jpg",
-   "assets/exercises/img/elevacao_frontal/1.jpg"
+   "assets/exercises/img/elevacao_frontal/0.webp",
+   "assets/exercises/img/elevacao_frontal/1.webp"
   ],
   "equivalents": [
    "elevacao_lateral",
@@ -1528,8 +1528,8 @@
    "Encolher os ombros."
   ],
   "images": [
-   "assets/exercises/img/crucifixo_inverso_maquina/0.jpg",
-   "assets/exercises/img/crucifixo_inverso_maquina/1.jpg"
+   "assets/exercises/img/crucifixo_inverso_maquina/0.webp",
+   "assets/exercises/img/crucifixo_inverso_maquina/1.webp"
   ],
   "equivalents": [
    "elevacao_lateral",
@@ -1559,8 +1559,8 @@
    "Jogar o corpo para trás."
   ],
   "images": [
-   "assets/exercises/img/face_pull/0.jpg",
-   "assets/exercises/img/face_pull/1.jpg"
+   "assets/exercises/img/face_pull/0.webp",
+   "assets/exercises/img/face_pull/1.webp"
   ],
   "equivalents": [
    "elevacao_lateral",
@@ -1590,8 +1590,8 @@
    "Subir acima do peito."
   ],
   "images": [
-   "assets/exercises/img/remada_alta/0.jpg",
-   "assets/exercises/img/remada_alta/1.jpg"
+   "assets/exercises/img/remada_alta/0.webp",
+   "assets/exercises/img/remada_alta/1.webp"
   ],
   "equivalents": [
    "desenvolvimento_maquina",
@@ -1619,8 +1619,8 @@
    "Afastar os cotovelos do corpo."
   ],
   "images": [
-   "assets/exercises/img/rosca_direta/0.jpg",
-   "assets/exercises/img/rosca_direta/1.jpg"
+   "assets/exercises/img/rosca_direta/0.webp",
+   "assets/exercises/img/rosca_direta/1.webp"
   ],
   "equivalents": [
    "triceps_testa",
@@ -1648,8 +1648,8 @@
    "Descer rápido."
   ],
   "images": [
-   "assets/exercises/img/rosca_alternada/0.jpg",
-   "assets/exercises/img/rosca_alternada/1.jpg"
+   "assets/exercises/img/rosca_alternada/0.webp",
+   "assets/exercises/img/rosca_alternada/1.webp"
   ],
   "equivalents": [
    "rosca_martelo",
@@ -1677,8 +1677,8 @@
    "Mexer os cotovelos."
   ],
   "images": [
-   "assets/exercises/img/rosca_martelo/0.jpg",
-   "assets/exercises/img/rosca_martelo/1.jpg"
+   "assets/exercises/img/rosca_martelo/0.webp",
+   "assets/exercises/img/rosca_martelo/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1706,8 +1706,8 @@
    "Levantar os cotovelos."
   ],
   "images": [
-   "assets/exercises/img/rosca_scott/0.jpg",
-   "assets/exercises/img/rosca_scott/1.jpg"
+   "assets/exercises/img/rosca_scott/0.webp",
+   "assets/exercises/img/rosca_scott/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1735,8 +1735,8 @@
    "Cotovelos indo para a frente."
   ],
   "images": [
-   "assets/exercises/img/rosca_polia/0.jpg",
-   "assets/exercises/img/rosca_polia/1.jpg"
+   "assets/exercises/img/rosca_polia/0.webp",
+   "assets/exercises/img/rosca_polia/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1764,8 +1764,8 @@
    "Descer rápido."
   ],
   "images": [
-   "assets/exercises/img/rosca_concentrada/0.jpg",
-   "assets/exercises/img/rosca_concentrada/1.jpg"
+   "assets/exercises/img/rosca_concentrada/0.webp",
+   "assets/exercises/img/rosca_concentrada/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1793,8 +1793,8 @@
    "Usar o peso do corpo."
   ],
   "images": [
-   "assets/exercises/img/triceps_polia/0.jpg",
-   "assets/exercises/img/triceps_polia/1.jpg"
+   "assets/exercises/img/triceps_polia/0.webp",
+   "assets/exercises/img/triceps_polia/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1822,8 +1822,8 @@
    "Inclinar demais o tronco."
   ],
   "images": [
-   "assets/exercises/img/triceps_corda/0.jpg",
-   "assets/exercises/img/triceps_corda/1.jpg"
+   "assets/exercises/img/triceps_corda/0.webp",
+   "assets/exercises/img/triceps_corda/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1851,8 +1851,8 @@
    "Descer rápido demais."
   ],
   "images": [
-   "assets/exercises/img/triceps_testa/0.jpg",
-   "assets/exercises/img/triceps_testa/1.jpg"
+   "assets/exercises/img/triceps_testa/0.webp",
+   "assets/exercises/img/triceps_testa/1.webp"
   ],
   "equivalents": [
    "rosca_direta",
@@ -1880,8 +1880,8 @@
    "Arquear a lombar."
   ],
   "images": [
-   "assets/exercises/img/triceps_frances/0.jpg",
-   "assets/exercises/img/triceps_frances/1.jpg"
+   "assets/exercises/img/triceps_frances/0.webp",
+   "assets/exercises/img/triceps_frances/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -1911,8 +1911,8 @@
    "Balançar as pernas."
   ],
   "images": [
-   "assets/exercises/img/mergulho_paralelas/0.jpg",
-   "assets/exercises/img/mergulho_paralelas/1.jpg"
+   "assets/exercises/img/mergulho_paralelas/0.webp",
+   "assets/exercises/img/mergulho_paralelas/1.webp"
   ],
   "equivalents": [
    "rosca_direta",
@@ -1942,8 +1942,8 @@
    "Abrir os cotovelos."
   ],
   "images": [
-   "assets/exercises/img/supino_fechado/0.jpg",
-   "assets/exercises/img/supino_fechado/1.jpg"
+   "assets/exercises/img/supino_fechado/0.webp",
+   "assets/exercises/img/supino_fechado/1.webp"
   ],
   "equivalents": [
    "rosca_direta",
@@ -1971,8 +1971,8 @@
    "Balançar o halter."
   ],
   "images": [
-   "assets/exercises/img/triceps_coice/0.jpg",
-   "assets/exercises/img/triceps_coice/1.jpg"
+   "assets/exercises/img/triceps_coice/0.webp",
+   "assets/exercises/img/triceps_coice/1.webp"
   ],
   "equivalents": [
    "rosca_alternada",
@@ -2000,8 +2000,8 @@
    "Fazer rápido e curtinho."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_em_pe/0.jpg",
-   "assets/exercises/img/panturrilha_em_pe/1.jpg"
+   "assets/exercises/img/panturrilha_em_pe/0.webp",
+   "assets/exercises/img/panturrilha_em_pe/1.webp"
   ],
   "equivalents": [
    "panturrilha_sentado",
@@ -2029,8 +2029,8 @@
    "Quicar embaixo."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_sentado/0.jpg",
-   "assets/exercises/img/panturrilha_sentado/1.jpg"
+   "assets/exercises/img/panturrilha_sentado/0.webp",
+   "assets/exercises/img/panturrilha_sentado/1.webp"
   ],
   "equivalents": [
    "panturrilha_em_pe",
@@ -2058,8 +2058,8 @@
    "Pés escorregando."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_leg_press/0.jpg",
-   "assets/exercises/img/panturrilha_leg_press/1.jpg"
+   "assets/exercises/img/panturrilha_leg_press/0.webp",
+   "assets/exercises/img/panturrilha_leg_press/1.webp"
   ],
   "equivalents": [
    "panturrilha_em_pe",
@@ -2087,8 +2087,8 @@
    "Ir rápido."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_smith/0.jpg",
-   "assets/exercises/img/panturrilha_smith/1.jpg"
+   "assets/exercises/img/panturrilha_smith/0.webp",
+   "assets/exercises/img/panturrilha_smith/1.webp"
   ],
   "equivalents": [
    "panturrilha_em_pe",
@@ -2116,8 +2116,8 @@
    "Perder o equilíbrio por falta de apoio (segure em algo)."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_halter/0.jpg",
-   "assets/exercises/img/panturrilha_halter/1.jpg"
+   "assets/exercises/img/panturrilha_halter/0.webp",
+   "assets/exercises/img/panturrilha_halter/1.webp"
   ],
   "equivalents": [
    "panturrilha_em_pe",
@@ -2145,8 +2145,8 @@
    "Ir rápido."
   ],
   "images": [
-   "assets/exercises/img/panturrilha_barra/0.jpg",
-   "assets/exercises/img/panturrilha_barra/1.jpg"
+   "assets/exercises/img/panturrilha_barra/0.webp",
+   "assets/exercises/img/panturrilha_barra/1.webp"
   ],
   "equivalents": [
    "panturrilha_em_pe",
@@ -2174,8 +2174,8 @@
    "Sentar no calcanhar em vez de enrolar a coluna."
   ],
   "images": [
-   "assets/exercises/img/abdominal_polia/0.jpg",
-   "assets/exercises/img/abdominal_polia/1.jpg"
+   "assets/exercises/img/abdominal_polia/0.webp",
+   "assets/exercises/img/abdominal_polia/1.webp"
   ],
   "equivalents": [
    "prancha",
@@ -2203,8 +2203,8 @@
    "Subir só as pernas sem enrolar o quadril."
   ],
   "images": [
-   "assets/exercises/img/elevacao_pernas_barra/0.jpg",
-   "assets/exercises/img/elevacao_pernas_barra/1.jpg"
+   "assets/exercises/img/elevacao_pernas_barra/0.webp",
+   "assets/exercises/img/elevacao_pernas_barra/1.webp"
   ],
   "equivalents": [
    "rollout_barra",
@@ -2232,8 +2232,8 @@
    "Prender a respiração."
   ],
   "images": [
-   "assets/exercises/img/prancha/0.jpg",
-   "assets/exercises/img/prancha/1.jpg"
+   "assets/exercises/img/prancha/0.webp",
+   "assets/exercises/img/prancha/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2261,8 +2261,8 @@
    "Ir rápido."
   ],
   "images": [
-   "assets/exercises/img/abdominal_maquina/0.jpg",
-   "assets/exercises/img/abdominal_maquina/1.jpg"
+   "assets/exercises/img/abdominal_maquina/0.webp",
+   "assets/exercises/img/abdominal_maquina/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2290,8 +2290,8 @@
    "Subir o tronco inteiro."
   ],
   "images": [
-   "assets/exercises/img/abdominal_supra/0.jpg",
-   "assets/exercises/img/abdominal_supra/1.jpg"
+   "assets/exercises/img/abdominal_supra/0.webp",
+   "assets/exercises/img/abdominal_supra/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2319,8 +2319,8 @@
    "Arquear a lombar."
   ],
   "images": [
-   "assets/exercises/img/abdominal_infra/0.jpg",
-   "assets/exercises/img/abdominal_infra/1.jpg"
+   "assets/exercises/img/abdominal_infra/0.webp",
+   "assets/exercises/img/abdominal_infra/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2348,8 +2348,8 @@
    "Ir longe demais no começo."
   ],
   "images": [
-   "assets/exercises/img/rollout_barra/0.jpg",
-   "assets/exercises/img/rollout_barra/1.jpg"
+   "assets/exercises/img/rollout_barra/0.webp",
+   "assets/exercises/img/rollout_barra/1.webp"
   ],
   "equivalents": [
    "elevacao_pernas_barra",
@@ -2377,8 +2377,8 @@
    "Ficar muito perto da máquina."
   ],
   "images": [
-   "assets/exercises/img/pallof/0.jpg",
-   "assets/exercises/img/pallof/1.jpg"
+   "assets/exercises/img/pallof/0.webp",
+   "assets/exercises/img/pallof/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2406,8 +2406,8 @@
    "Girar os joelhos."
   ],
   "images": [
-   "assets/exercises/img/lenhador_polia/0.jpg",
-   "assets/exercises/img/lenhador_polia/1.jpg"
+   "assets/exercises/img/lenhador_polia/0.webp",
+   "assets/exercises/img/lenhador_polia/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
@@ -2435,8 +2435,8 @@
    "Descer de uma vez."
   ],
   "images": [
-   "assets/exercises/img/abdominal_declinado/0.jpg",
-   "assets/exercises/img/abdominal_declinado/1.jpg"
+   "assets/exercises/img/abdominal_declinado/0.webp",
+   "assets/exercises/img/abdominal_declinado/1.webp"
   ],
   "equivalents": [
    "abdominal_polia",
