@@ -46,12 +46,21 @@ void main() {
     expect(ids, containsAll(['frango', 'carne_vermelha', 'ovo', 'arroz']));
   });
 
-  test('o dia bate a meta: calorias ±5% e proteína ±10%', () {
+  test('almoço e jantar têm carne de verdade: 120 g ou mais', () {
+    for (final training in [true, false]) {
+      for (final m in menu(training: training).where((m) => m.title == 'Almoço' || m.title == 'Jantar')) {
+        final meat = m.items.firstWhere((i) => i.food.category == FoodCategory.proteina);
+        expect(meat.grams, greaterThanOrEqualTo(120), reason: '${m.title} treino=$training');
+      }
+    }
+  });
+
+  test('o dia bate a meta: calorias ±5%; proteína é piso, até +20%', () {
     for (final training in [true, false]) {
       final t = targetsFor(sampleProfile(), base);
       final total = dayTotals(menu(training: training));
       expect(total.kcal, closeTo(t.kcal, t.kcal * 0.05), reason: 'treino=$training');
-      expect(total.protein, closeTo(t.protein, t.protein * 0.10), reason: 'treino=$training');
+      expect(total.protein, inInclusiveRange(t.protein * 0.95, t.protein * 1.2), reason: 'treino=$training');
     }
   });
 

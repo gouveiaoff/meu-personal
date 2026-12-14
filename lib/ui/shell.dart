@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import 'diet/diet_screen.dart';
 import 'mind/mind_screen.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'progress/progress_screen.dart';
 import 'today/today_screen.dart';
 import 'workout/training_tab.dart';
 import 'theme.dart';
-import 'widgets/cards.dart';
 
 /// Abre o questionário sem perfil; senão, as 5 abas.
 class RootGate extends StatelessWidget {
@@ -56,7 +56,7 @@ class _ShellState extends State<Shell> {
   Widget _page(int i) => switch (i) {
         Shell.hoje => const TodayScreen(),
         Shell.treino => const TrainingTab(),
-        Shell.dieta => const DietComingSoon(),
+        Shell.dieta => const DietScreen(),
         Shell.mente => const MindScreen(),
         _ => const ProgressScreen(),
       };
@@ -120,30 +120,4 @@ class _BottomBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Dieta e suplementos entram na v2.
-class DietComingSoon extends StatelessWidget {
-  const DietComingSoon({super.key});
-
-  @override
-  Widget build(BuildContext context) => ScreenList(children: [
-        const ScreenHeader(eyebrow: 'Dieta e suplementos', title: 'Dieta'),
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Eyebrow('Em breve'),
-              const SizedBox(height: 8),
-              Text('Chega na versão 2', style: display(22)),
-              const SizedBox(height: 8),
-              const Text(
-                'Cardápio por refeição, lista de compras e suplementos com dose e horário. '
-                'Enquanto isso: proteína em todas as refeições, 2,5 L de água e creatina 3–5 g todo dia.',
-                style: TextStyle(color: AppColors.muted2, height: 1.45),
-              ),
-            ],
-          ),
-        ),
-      ]);
 }

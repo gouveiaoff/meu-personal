@@ -90,4 +90,8 @@ void main() {
     await again.toggleTaken('creatina');
     expect(again.takenToday, isEmpty);
   });
+
+  test('suplementos de hoje vêm em ordem de horário', () {
+    expect(s.todaySupplements.map((x) => x.supplement.id), ['pre_treino', 'creatina', 'whey', 'tribulus']);
+  });
 }

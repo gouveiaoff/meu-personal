@@ -88,4 +88,10 @@ void main() {
     expect(back.slot, SupplementSlot.jantar);
     expect(back.custom, isTrue);
   });
+
+  test('agenda do dia guarda qual suplemento é cada horário', () {
+    final rest = scheduleSupplements(mine: kaio, day: day(false), isTrainingDay: false);
+    expect(rest.map((x) => x.supplement.id), ['creatina', 'tribulus']);
+    expect(rest.first.minute, day(false).firstWhere((e) => e.title == 'Café da manhã').minute);
+  });
 }

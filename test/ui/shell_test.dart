@@ -14,7 +14,7 @@ void main() {
     expect(find.text('Progresso'), findsNothing);
   });
 
-  testWidgets('com perfil: 5 abas e Dieta mostra "Chega na versão 2"', (tester) async {
+  testWidgets('com perfil: 5 abas e Dieta mostra a meta do dia', (tester) async {
     final state = await pumpState(tester, profile: sampleProfile());
     await tester.pumpWidget(MeuPersonalApp(state: state));
     await tester.pumpAndSettle();
@@ -23,6 +23,6 @@ void main() {
     }
     await tester.tap(find.text('Dieta'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Chega na versão 2'), findsOneWidget);
+    expect(find.text('META DO DIA'), findsOneWidget);
   });
 }

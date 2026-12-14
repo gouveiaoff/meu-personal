@@ -232,6 +232,7 @@ List<MealPlan> buildMenu({
 
   final meats = pick(_mealMeats);
   var mainCount = 0;
+  var wheyInSnack = false;
   final plans = <MealPlan>[];
   final mutable = <List<MealItem>>[];
 
@@ -295,7 +296,7 @@ List<MealPlan> buildMenu({
       protOptions = pool.isEmpty ? [] : [pool[(dayIndex + (m.kind == MealKind.jantar ? 1 : 0)) % pool.length]];
     } else {
       protOptions = pick(_proteinPrefs[m.kind == MealKind.posTreino ? MealKind.posTreino : m.kind]!)
-          .where((f) => !(f.id == 'whey' && (m.kind != MealKind.lanche || isTrainingDay && _hasPost(meals))))
+          .where((f) => !(f.id == 'whey' && (wheyInSnack || m.kind != MealKind.lanche || isTrainingDay && _hasPost(meals))))
           .toList();
       if (protOptions.isEmpty) protOptions = proteins.where((f) => f.id != 'whey').toList();
     }
@@ -304,7 +305,11 @@ List<MealPlan> buildMenu({
       final f = protOptions.first;
       var g = _round(f, max(0, pLeft) / f.protein * 100);
       // Café sem proteína de verdade não sustenta: no mínimo 2 unidades (ex.: 2 ovos).
-      if (isBreakfast && f.unitGrams != null) g = max(g, 2 * f.unitGrams!);
+      final hasWhey = items.any((i) => i.food.id == 'whey');
+      if (isBreakfast && f.unitGrams != null) g = max(g, (hasWhey ? 1 : 2) * f.unitGrams!);
+      // Prato de academia: carne de verdade, nunca menos de 120 g.
+      if (isPlate) g = max(g, 120);
+      if (f.id == 'whey') wheyInSnack = true;
       items.add(MealItem(f, g));
     }
     mainCount++;
@@ -333,14 +338,35 @@ List<MealPlan> buildMenu({
   // Duas voltas: a carne do prato acerta a proteína e o carboidrato do prato
   // fecha as calorias (spec: o carboidrato completa).
   for (var round = 0; round < 2; round++) {
-    final excess = dayTotals(plans).protein - targets.protein;
+    // Sobrou proteína? Primeiro tira dos lanches (fica 1 unidade), depois da
+    // carne do prato, que nunca fica abaixo de 120 g.
+    var excess = dayTotals(plans).protein - targets.protein;
+    if (excess > targets.protein * 0.04) {
+      final small = [
+        for (var i = 0; i < meals.length; i++)
+          if (meals[i].kind == MealKind.lanche) i,
+        for (var i = 0; i < meals.length; i++)
+          if (meals[i].kind == MealKind.cafe || meals[i].kind == MealKind.posTreino) i,
+      ];
+      for (final i in small) {
+        final items = mutable[i];
+        final idx = items.indexWhere((x) => x.food.category == FoodCategory.proteina && x.food.unitGrams != null && x.food.id != 'whey');
+        if (idx < 0 || excess <= 0) continue;
+        final p = items[idx];
+        final breakfast = meals[i].kind != MealKind.lanche;
+        final units = breakfast && !items.any((x) => x.food.id == 'whey') ? 2 : 1;
+        final g = _round(p.food, max(units * p.food.unitGrams!, p.grams - excess / p.food.protein * 100));
+        excess -= (p.grams - g) * p.food.protein / 100;
+        items[idx] = MealItem(p.food, g);
+      }
+    }
     if (excess.abs() > targets.protein * 0.04) {
       for (final i in plates) {
         final items = mutable[i];
         final idx = items.indexWhere((x) => x.food.category == FoodCategory.proteina && x.food.unitGrams == null);
         if (idx < 0) continue;
         final p = items[idx];
-        items[idx] = MealItem(p.food, _round(p.food, max(60, p.grams - excess / plates.length / p.food.protein * 100)));
+        items[idx] = MealItem(p.food, _round(p.food, max(120, p.grams - excess / plates.length / p.food.protein * 100)));
       }
     }
     final gap = targets.kcal - dayTotals(plans).kcal;

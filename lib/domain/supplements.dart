@@ -126,8 +126,21 @@ const skipNote = 'Não precisa gastar com BCAA, glutamina nem termogênico: com 
 /// Cafeína depois das 14h atrapalha o sono.
 const _caffeineCutoff = 14 * 60;
 
+class ScheduledSupplement {
+  final Supplement supplement;
+  final int minute;
+  const ScheduledSupplement(this.supplement, this.minute);
+}
+
 /// Eventos de suplemento do dia, encaixados nos horários do Meu dia.
-List<DayEvent> supplementEvents({required List<Supplement> mine, required List<DayEvent> day, required bool isTrainingDay}) {
+List<DayEvent> supplementEvents({required List<Supplement> mine, required List<DayEvent> day, required bool isTrainingDay}) => [
+      for (final x in scheduleSupplements(mine: mine, day: day, isTrainingDay: isTrainingDay))
+        DayEvent(minute: x.minute, kind: EventKind.suplemento, title: x.supplement.name, subtitle: x.supplement.dose),
+    ];
+
+/// Quais suplementos entram hoje e em que horário, em ordem a partir do acordar.
+List<ScheduledSupplement> scheduleSupplements(
+    {required List<Supplement> mine, required List<DayEvent> day, required bool isTrainingDay}) {
   DayEvent? find(bool Function(DayEvent) test) {
     for (final e in day) {
       if (test(e)) return e;
@@ -142,7 +155,7 @@ List<DayEvent> supplementEvents({required List<Supplement> mine, required List<D
   final dinner = find((e) => e.kind == EventKind.refeicao && e.title == 'Jantar')?.minute ?? breakfast;
   final sleep = find((e) => e.kind == EventKind.dormir)?.minute;
 
-  final out = <DayEvent>[];
+  final out = <ScheduledSupplement>[];
   for (final s in mine) {
     if (s.frequency == SupplementFrequency.diaDeTreino && !isTrainingDay) continue;
     final minute = switch (s.slot) {
@@ -154,7 +167,13 @@ List<DayEvent> supplementEvents({required List<Supplement> mine, required List<D
     };
     final m = (minute + 1440) % 1440;
     if (s.id == 'pre_treino' && m >= _caffeineCutoff) continue;
-    out.add(DayEvent(minute: m, kind: EventKind.suplemento, title: s.name, subtitle: s.dose));
+    out.add(ScheduledSupplement(s, m));
   }
-  return out;
+  int rel(ScheduledSupplement x) => (x.minute - wake + 1440) % 1440;
+  final indexed = out.indexed.toList()
+    ..sort((a, b) {
+      final c = rel(a.$2).compareTo(rel(b.$2));
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, x) in indexed) x];
 }

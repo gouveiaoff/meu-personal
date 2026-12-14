@@ -204,6 +204,13 @@ class AppState extends ChangeNotifier {
   List<Supplement> get otherCatalogSupplements =>
       [for (final s in supplements.all) if (!s.suggestion && !_supplementIds.contains(s.id)) s];
 
+  /// Suplementos que entram hoje, em ordem de horário.
+  List<ScheduledSupplement> get todaySupplements {
+    final base = _baseDay(todayDate);
+    if (base == null) return const [];
+    return scheduleSupplements(mine: mySupplements, day: base.$1, isTrainingDay: base.$2);
+  }
+
   Set<String> get takenToday => _takenToday;
 
   String get _takenKey => 'taken_${todayDate.toIso8601String().substring(0, 10)}';

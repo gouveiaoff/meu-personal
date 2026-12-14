@@ -12,6 +12,8 @@ import 'package:meu_personal/domain/attendance.dart';
 import 'package:meu_personal/domain/mood.dart';
 import 'package:meu_personal/main.dart';
 import 'package:meu_personal/ui/day/my_day_screen.dart';
+import 'package:meu_personal/ui/diet/pantry_screen.dart';
+import 'package:meu_personal/ui/diet/supplements_screen.dart';
 import 'package:meu_personal/ui/exercise/exercise_detail_screen.dart';
 import 'package:meu_personal/ui/exercise/library_screen.dart';
 import 'package:meu_personal/ui/shell.dart';
@@ -92,7 +94,7 @@ void main() {
     await t.tap(find.text('Progresso').last);
     await shoot(t, '04-progresso', height: 1500);
     await t.tap(find.text('Dieta').last);
-    await shoot(t, '05-dieta');
+    await shoot(t, '05-dieta', height: 3400);
 
     await t.pumpWidget(framed(s, WorkoutScreen(session: s.todaySession!)));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
@@ -109,6 +111,16 @@ void main() {
 
     await t.pumpWidget(framed(s, const MyDayScreen()));
     await shoot(t, '09-meu-dia', height: 2000);
+
+    await t.pumpWidget(framed(s, const PantryScreen()));
+    await shoot(t, '10-meus-alimentos', height: 2200);
+
+    await t.pumpWidget(framed(s, const SupplementsScreen()));
+    await shoot(t, '11-suplementos', height: 2600);
+
+    await t.tap(find.text('Pré-treino'));
+    await t.pumpAndSettle();
+    await shoot(t, '12-info-pre-treino');
   });
 
   testWidgets('questionário', (t) async {
